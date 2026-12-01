@@ -15,6 +15,14 @@ Checked 2026-11-05.
 * It does not supply the author's specifics or check that a claim is true.
 * Word lists decay as models change.
 
+## Deliberately left out
+
+Reviewed 2026-12-01 across current open humanizer projects.
+
+* Detector bypass, similarity evasion, and AI-rate targets: against rule 3.
+* Adding opinion, humor, or first-person color to manuscripts, and adding details the author did not give.
+* A ban on en dashes: ranges, names, and protected spans need them.
+
 ## Raw drafts may carry a provider mark
 
 An Anthropic page dated 2026-08-14 (updated 2026-09-01) says Claude models launched on or after 2 August 2026 carry a version of SynthID-Text, with "no hidden characters". Google documents SynthID-Text for Gemini (Dathathri et al., Nature 2024, DOI 10.1038/s41586-024-08025-4). Treat raw drafts from recent models as possibly marked until the author has rewritten them in their own words, and disclose AI assistance where the venue asks.
@@ -26,6 +34,6 @@ An Anthropic page dated 2026-08-14 (updated 2026-09-01) says Claude models launc
 3. OpenAI's current text-watermark status rests on 2024 news reports.
 4. The primary policy pages of Nature, Science, MDPI, and Cell Press were not read.
 5. Funder and institution policies vary; check your own (example: `site-notes.md`).
-6. Syntax and vocabulary effect sizes come from GPT-4o and 2024 PubMed text. No peer-reviewed study separates Claude 4.x or 5, GPT-5, or Gemini 3, and no sourced list of zh-TW tells exists.
+6. Syntax and vocabulary effect sizes come from GPT-4o and 2024 PubMed text. No peer-reviewed study separates Claude 4.x or 5, GPT-5, or Gemini 3. The zh-TW tells (`zh-tw.md`) are community observations with no measured frequencies.
 
 Full source notes and the underlying report: `reports/Humanizing AI text methods.md` in the plugin repository.

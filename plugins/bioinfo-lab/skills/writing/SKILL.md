@@ -26,7 +26,7 @@ Goal: a reader outside the sub-field, including a non-native reader, reads each 
 * American spelling (analyze, color, behavior, center, modeling, labeled, gray); serial comma; periods and commas inside quotation marks; dates as 2026-10-02 in files; SI units with a space (5 kb, 37 °C).
 * Gene symbols in italics, protein symbols upright; species in Latin italics at first mention; give genome build, software, version, and key parameters.
 * Word choice: use the term recent papers in the field use most often (check PubMed when unsure), not a word LLMs overuse: *read depth*, not *sequencing intensity*; *prediction accuracy*, not *performance metric*.
-* Humanizer: cut stock vocabulary, reflex structures, em dashes, and vague attribution; add specifics (`humanizer`).
+* Humanizer: cut stock vocabulary, staged contrasts and closing lines, reflex triads, em dashes, and vague attribution; add specifics (`humanizer`).
 
 Final check: main message stated · numbers have units and comparators · abbreviations defined once · claims match evidence · citations verified · humanizer done · lint clean.
 

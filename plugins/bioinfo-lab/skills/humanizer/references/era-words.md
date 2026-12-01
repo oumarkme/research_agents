@@ -16,6 +16,25 @@ Wikipedia "Signs of AI writing" lists later waves: *align with, enhance, fosteri
 
 A PubMed Central (PMC) full-text analysis (arXiv 2509.09596, abstract only) found *underscore* and *intricate* still rising through July 2025, while *delve* fell after it became widely known. A Korean abstract study (arXiv 2609.07447, working paper) reports the marker set turning over with model generations.
 
+## 2026 update
+
+Checked 2026-12-01.
+
+Preprints, abstracts only:
+
+* Excess marker words in astronomy papers more than halved between 2023 and 2026, which the authors attribute to writers adapting (Saad & Ting, arXiv 2609.10664).
+* In arXiv and medRxiv abstracts, some lexical markers kept accelerating after 2022 while others rose and receded; word length rose and formula-based readability fell (Hubarava & Ineichen, arXiv 2610.26008).
+* By the end of 2025, 89% of PubMed Central full texts showed excess LLM-associated vocabulary, at 68% of Discussion and 32% of Methods paragraphs (Holzwarth et al., arXiv 2608.10715).
+* Across 30 models and 10 domains, many proposed linguistic indicators depended strongly on context; lexical richness measures held up (El Attar et al., arXiv 2606.04177).
+
+Community-observed (Wikipedia, "Signs of AI writing", which says the lists have no hard cutoffs; model labels are the page's):
+
+* Mid-2025 to mid-2026: *emphasizing, enhance, highlighting, showcasing*. *Delve* dropped sharply in 2025.
+* Mid-2026 on: *challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, quietly, steady, universally*, with more commas and periods and shorter sentences.
+* Since mid-2026: disclaimers framed as "X rather than Y" about how a source should be read.
+
+Most of the mid-2026 words are ordinary in scientific text, so the lint script does not add them. Judge them only in a cluster. A word list is the weakest evidence here; check structure first (`tells.md`).
+
 ## Refresh recipe
 
 1. Pull recent abstracts from the author's sub-field (PubMed, by year).
