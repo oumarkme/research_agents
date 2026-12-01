@@ -44,6 +44,7 @@ def test_commit_id_printed(monkeypatch, tmp_path, capsys):
     assert fetch(monkeypatch, tmp_path, data) == 0
     out = capsys.readouterr().out
     assert "2.1" in out and SHA in out
+    assert "template.potx" in out and "index.html" in out
 
 
 @pytest.mark.parametrize("a,b", [("1.7.0-rc1", "1.7.0"), ("1.6.0", "1.7.0-rc1"), ("1.6", "1.6.1")])

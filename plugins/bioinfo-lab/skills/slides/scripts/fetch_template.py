@@ -63,8 +63,8 @@ def main():
     if sha:
         print(f"Template commit: {sha.group(0)}")
     print(f"Folder: {final}")
-    print(f"HTML:   {final / 'html' / 'index.html'}")
-    print(f"LaTeX:  {final / 'latex' / 'template.tex'} (fonts: bash {final / 'fonts' / 'download.sh'})")
+    print(f"PowerPoint: {final / 'pptx' / 'template.potx'}")
+    print(f"HTML:       {final / 'html' / 'index.html'}")
     return 0
 
 

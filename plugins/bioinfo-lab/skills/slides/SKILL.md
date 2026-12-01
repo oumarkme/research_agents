@@ -1,22 +1,22 @@
 ---
 name: slides
-description: 'Use when the user asks for a slide deck, presentation, talk, or PDF slides: builds it from the newest copy of the oumarkme/slide_template (HTML by default, PDF on request).'
+description: 'Use when the user asks for a slide deck, presentation, talk, PowerPoint, or PDF slides: builds it from the newest copy of the oumarkme/slide_template (PowerPoint by default, HTML on request).'
 ---
 
 # Slides
 
-The default template is `https://github.com/oumarkme/slide_template`: one design (white pages, Noto fonts, 16:9, Okabe-Ito colors) in two formats, a reveal.js HTML file and a Beamer (XeLaTeX) file. A template named in CLAUDE.md overrides it. Build from the newest copy, never from an older one.
+The default template is `https://github.com/oumarkme/slide_template`: one design (16:9, white pages, titles on a thin gray rule, Okabe-Ito colors) as a PowerPoint template (`.potx`) and a reveal.js HTML file. A template named in CLAUDE.md overrides it. Build from the newest copy, never from an older one.
 
 ## Workflow
 
-1. Format: HTML (`html/index.html`) unless the user asks for PDF. For PDF, use the LaTeX route.
-2. Fetch the template into a new, empty folder in the project (not the scratchpad if the deck is a deliverable): `python ${CLAUDE_SKILL_DIR}/scripts/fetch_template.py <project>/slides_build`. Report the template version it prints. If the download fails, say so and ask; do not substitute another design.
-3. Read the template's `README.md` (usage tables) and the demo file for the chosen format. Copy the demo to a descriptive name, for example `my-talk.html`. Keep the theme (`<style>` and `<script>` in HTML; part 1 in LaTeX) unchanged. Replace only the title block and the slides. Do not recolor the template.
+1. Format: PowerPoint (`.pptx`) unless the user asks for HTML. For PDF, export the finished deck (PowerPoint or LibreOffice; HTML: open with `?print-pdf` and print from Chrome, margins none).
+2. Fetch the template into a new, empty build folder: `python ${CLAUDE_SKILL_DIR}/scripts/fetch_template.py <build_dir>`. Report the version and commit it prints. If the download fails, say so and ask; do not substitute another design.
+3. Read the template's `README.md` (layouts, classes, design sizes).
 4. Plan first: one message per slide, a title that states the point, at most about 40 words per slide, speaker notes for detail. Author line: author and affiliation as the user gives them.
 5. Write slide text with `writing` (humanizer pass, lint the text). Slides in another language follow `translator`.
-6. Figures: make each with `plotting` (JPEG 300 dpi by default) and place it with the template's figure and `credit` pattern. Colors follow `${CLAUDE_SKILL_DIR}/../plotting/references/color.md` ("Slides and posters"; do not repeat hex codes here): white background, color only where it clarifies, blue accent, viridis for continuous scales. Template names: `oiBlue`, `oiVermillion`, `oiGreen`, `oiPurple` (LaTeX) and `--oi-blue`, `--oi-vermillion`, `--oi-green`, `--oi-purple` (CSS).
-7. HTML: copy images next to the file and fix `src` paths (the demo path `../figures/` works only in the template repository). The deck needs a network connection for reveal.js, KaTeX, and fonts; say so when the user will present offline.
-8. PDF: run `bash fonts/download.sh` once (about 36 MB; say so first), then `cd latex && latexmk <name>.tex`. If XeLaTeX or `latexmk` is missing, offer HTML with `?print-pdf` printed from Chrome, margins none.
-9. Check before reporting: render the deck (headless Chromium screenshot for HTML, `pdftoppm -r 100` for PDF), view at least five slides including the densest, and confirm no text overflows, no figure is cut, and numbers and footer are right. Never report a deck you have not viewed.
-10. Report the path of the deck, the template version, the slide count, and what was checked. Remove the demo slides, `.git`, and unused files only if the user asks.
-
+6. Figures: make each with `plotting` (JPEG 300 dpi by default). No citation or source line on figures and tables made for this work. Cite only those taken or adapted from others, in APA 7 in-text form, such as (Okabe & Ito, 2008). Colors follow `${CLAUDE_SKILL_DIR}/../plotting/references/color.md` ("Slides and posters"; do not repeat hex codes here). Do not recolor the template.
+7. Build, and save the deck under a descriptive name where the user wants it:
+   * PowerPoint: copy the template to a deck with `python ${CLAUDE_SKILL_DIR}/scripts/deck.py new <template>/pptx/template.potx <deck>.pptx`, fill it as in `${CLAUDE_SKILL_DIR}/references/pptx.md`, then run `python ${CLAUDE_SKILL_DIR}/scripts/deck.py number <deck>.pptx`. The deck stays editable: template layouts, native text and tables, never pictures of slides.
+   * HTML: copy `html/index.html` and replace only the demo slides; leave `<style>` and `<script>` unchanged. Put images beside the file and fix each `src`. The deck loads reveal.js and KaTeX from the network; say so when the user will present offline.
+8. Check: render and view at least five slides (all if fewer), including the densest. Confirm that no text overflows, no figure is cut, and numbers and footer are right. PowerPoint: `soffice --headless --convert-to pdf --outdir <dir> <deck>.pptx`, then `pdftoppm -r 100 -png <dir>/<deck>.pdf <dir>/slide`. HTML: `node <template>/tools/html_to_png.cjs <deck>.html <dir> [WxH] [playwright_dir]` (Node 18+, Playwright with Chromium; pass the size, such as `1280x720`, and the `playwright` package folder when Node cannot find it from the template folder). Never report a deck you have not viewed; if no renderer is available, say it is unchecked.
+9. Report the deck path, template version, slide count, renderer, and what was checked.

@@ -9,6 +9,7 @@ SCRIPTS = [
     "translator/scripts/check_translation.py",
     "writing/scripts/lint_prose.py",
     "writing/scripts/prose_check.py",
+    "slides/scripts/deck.py",
     "slides/scripts/fetch_template.py",
     "update/scripts/check_update.py",
     "plotting/scripts/check_svg.py",
