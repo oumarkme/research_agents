@@ -2,7 +2,7 @@
 
 Genomics know-how for Claude: 89 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.10.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.10.1 · License: MIT · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
@@ -106,7 +106,7 @@ The plugin ships no agents. `lab-team` explains when to use Claude Code's built-
 
 * Layout: `plugins/bioinfo-lab/skills/<name>/SKILL.md`, `.claude-plugin/`, `tests/`, `evals/` (outside the installed plugin; see `evals/README.md`), `docs/removed-rules.md`, `.github/workflows/ci.yml`.
 * A skill needs `name` equal to its folder and a `description` under 400 characters that leads with the trigger and ends with "Not for ... (other-skill)". Keep `SKILL.md` short; put detail in `references/`.
-* Check with `claude plugin validate .` in `plugins/bioinfo-lab` and `python -m pytest plugins/bioinfo-lab/tests -q`. CI also checks versions, front matter, and description and line limits.
+* Check with `claude plugin validate .` in `plugins/bioinfo-lab` and `python -m pytest plugins/bioinfo-lab/tests -q`. CI also runs `.github/scripts/check_metadata.py`, which checks versions, front matter, skill names and pointers, named files, skill counts, and description and line limits.
 * Bump the version in `plugin.json` and here together. Open an issue for bugs or requests.
 
 ## References

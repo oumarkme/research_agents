@@ -18,5 +18,5 @@ Optional (the matching tests are skipped when missing, never failed):
 | OpenCC (`opencc`) | optional Simplified-Chinese check in `lint_prose.py` | `pip install opencc-python-reimplemented` |
 
 The tests make no network calls (downloads are mocked) and write only to pytest
-temporary folders. CI (`.github/workflows/ci.yml`) installs pytest, Pillow, and
-the two system packages on Ubuntu and runs Python 3.10 and 3.13.
+temporary folders. CI (`.github/workflows/ci.yml`) installs pytest, Pillow,
+OpenCC, and the two system packages on Ubuntu and runs Python 3.10 and 3.13.
