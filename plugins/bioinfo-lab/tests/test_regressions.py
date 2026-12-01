@@ -55,9 +55,13 @@ def test_translation_no_false_alarm(write, src, tgt):
     assert "0 FAIL, 0 WARN" in r.stdout, r.stdout
 
 
-def test_lint_accepts_pairwise_and_taiwan_spelling(write):
+def test_lint_accepts_pairwise(write):
     out = run(LINT, write("a.md", "We ran pairwise comparisons.\n")).stdout
     assert "British" not in out, out
+
+
+def test_lint_accepts_taiwan_spelling(write):
+    pytest.importorskip("opencc")  # without OpenCC the check cannot fail
     out = run(LINT, "--zh-tw", write("b.md", "樣本來自台灣。\n")).stdout
     assert "Simplified" not in out, out
 

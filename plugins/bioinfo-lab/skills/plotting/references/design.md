@@ -25,6 +25,7 @@
 Avoid first, then keep any remainder readable.
 
 * Avoid: repel or offset labels (`adjustText`, `ggrepel`), leader lines, shorter or rotated labels, smaller markers, jitter or dodge, splitting into separate stand-alone figures, larger plot area.
+* In publication (PDF) mode, translucent fills get no hatch, so do not use alpha on groups that gray print must tell apart.
 * Unavoidable: alpha ~0.3–0.6 with thin edges; hexbin/density for dense data; fixed draw order with distinct line styles; text on top with a thin white outline or semi-opaque white box. Text never overlaps text.
 
 

@@ -32,4 +32,6 @@ Final check: main message stated · numbers have units and comparators · abbrev
 
 ## Evidence in text
 
+Sources for these rules: `references/sources.md`.
+
 Every claim needs a number, a citation, or a stated basis; verify each PMID or DOI through `trusted-sources` and never invent a reference. Edit existing documents in their own voice and change only what breaks a rule. Report which claims still lack evidence.
