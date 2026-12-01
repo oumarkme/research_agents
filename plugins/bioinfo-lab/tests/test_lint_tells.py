@@ -7,7 +7,8 @@ LINT = "writing/scripts/lint_prose.py"
 
 
 @pytest.mark.parametrize("text,kind", [
-    ("See https://example.org/a?utm_source=chatgpt.com for the data.", "residue"),
+    ("See https://example.org/a?utm_source=chatgpt.com for the data.",
+     "residue"),
     ("The record was updated on 2025-XX-XX by the group.", "residue"),
     ("While specific details are limited, the cohort grew.", "residue"),
     ("Here's the thing: the filter removed most calls.", "staged phrase"),

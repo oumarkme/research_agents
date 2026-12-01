@@ -27,10 +27,14 @@ DOI = re.compile(rf"10\.\d{{4,9}}/[^{_STOP}]+")
 URL = re.compile(rf"https?://[^{_STOP}]+")
 # Signed decimal with optional exponent; a trailing letter unit (3.2kb) is allowed,
 # a following digit or ".digit" is not. A sentence-final "." is allowed.
-NUM = re.compile(r"(?<![A-Za-z0-9_.])[-−]?\d+(?:\.\d+)?(?:[eE][-+−]?\d+)?(?!\d|\.\d)")
+NUM = re.compile(r"(?<![A-Za-z0-9_.])[-−]?(?:\d+(?:\.\d+)?|\.\d+)"
+                 r"(?:[eE][-+−]?\d+)?(?!\d|\.\d)")
+SUPERSCRIPT = re.compile(r"[⁺⁻]?[⁰¹²³⁴-⁹]+")
 YEAR = re.compile(r"(?<!\d)(?:19|20)\d{2}[a-z]?(?!\d)")
 SURNAME = re.compile(r"([A-Z][A-Za-z'’\-]+)(?:\s+et al\.?|\s+(?:&|and)\s+[A-Z][A-Za-z'’\-]+)?[\s,(]*$")
-TERM = re.compile(r"\b(?=[A-Za-z0-9\-]*[A-Z][A-Za-z0-9\-]*[A-Z0-9])[A-Za-z][A-Za-z0-9\-]{1,}\b")
+# re.A: a term may touch Chinese characters, which \b treats as letters.
+TERM = re.compile(r"\b(?=[A-Za-z0-9\-]*[A-Z][A-Za-z0-9\-]*[A-Z0-9])"
+                  r"[A-Za-z][A-Za-z0-9\-]{1,}\b", re.A)
 TRAIL = ".,;:)]}。，；："
 
 
@@ -40,13 +44,18 @@ def load(path):
 
 
 def normalize(text):
-    """NFKC, then drop thousands separators (also before CJK, where \\b fails)."""
-    text = unicodedata.normalize("NFKC", text)
-    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    """Drops thousands separators, marks exponents, then applies NFKC.
+
+    The order matters: NFKC would turn a full-width comma into a separator and
+    a superscript exponent into an ordinary digit.
+    """
+    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    text = SUPERSCRIPT.sub(lambda m: "^" + m.group(), text)
+    return unicodedata.normalize("NFKC", text)
 
 
 # An en dash is a minus sign only when no digit or word precedes it, so 5-10 stays a range.
-EN_DASH_SIGN = re.compile(r"(?<![\w.)])(?<!\w\s)\u2013(?=\d)")
+EN_DASH_SIGN = re.compile(r"(?<![A-Za-z0-9_.)])(?<!\d\s)\u2013(?=\d)")
 
 
 def clean(items):
@@ -64,7 +73,9 @@ def extract(text):
         if s:
             cites[(s.group(1), m.group())] += 1
     terms = Counter(t for t in TERM.findall(body) if len(t) > 1)
-    sents = len([s for s in re.split(r"(?<=[.!?。！？؟।])\s*", body) if len(s.strip()) > 3])
+    # A period ends a sentence only before a space, so decimals stay whole.
+    parts = re.split(r"(?<=[。!?])\s*|(?<=[.؟।])\s+", body)
+    sents = len([s for s in parts if len(s.strip()) > 3])
     return Counter(dois), Counter(urls), nums, cites, terms, sents
 
 

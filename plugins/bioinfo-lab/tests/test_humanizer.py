@@ -40,6 +40,6 @@ def test_url_stops_at_fullwidth_punctuation():
 
 def test_en_dash_minus_is_sign_but_range_is_not():
     assert "-0.12" in toks("β = –0.12", "numbers")
-    assert toks("n = 5–10", "numbers") == toks("n = 5–10", "numbers")
+    assert "10" in toks("n = 5–10", "numbers")
     assert "-10" not in toks("n = 5–10", "numbers")
     assert "-10" not in toks("n = 5 – 10", "numbers")

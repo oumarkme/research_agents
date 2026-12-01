@@ -24,8 +24,8 @@ def main():
         print(__doc__)
         return 2
     dest = Path(sys.argv[1])
-    if dest.exists() and any(dest.iterdir()):
-        print(f"{dest} is not empty; pass a new or empty folder.")
+    if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+        print(f"{dest} is not an empty folder; pass a new or empty folder.")
         return 2
     try:
         req = urllib.request.Request(URL, headers={"User-Agent": "bioinfo-lab-slides"})

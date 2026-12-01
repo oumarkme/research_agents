@@ -47,14 +47,20 @@ def check(path: str, outdir: str) -> bool:
     # text size in svg user units: svglite px == pt of the viewBox; matplotlib writes "font-size: 6px" in pt units
     vb = [float(x) for x in re.search(r"viewBox=['\"]([^'\"]+)", tag).group(1).split()]
     scale_pt = w / 25.4 * 72 / vb[2]  # user unit -> pt
-    sizes = [float(x) * scale_pt for x in re.findall(r"font-size:\s*([\d.]+)(?:px|pt)?", svg)]
+    # CSS property, XML attribute, or the CSS "font:" shorthand.
+    size_re = (r"""(?:font-size(?::\s*|=['"])|font:[^;"]*?(?=[\d.]+p[xt]))"""
+               r"([\d.]+)")
+    sizes = [float(x) * scale_pt for x in re.findall(size_re, svg)]
     rep("text size", not sizes or min(sizes) >= MIN_PT - 0.05,
         f"{min(sizes):.2f}-{max(sizes):.2f} pt over {len(sizes)} items" if sizes else "no text")
-    fams = set(re.findall(r"font-family:\s*([^;\"']+)", svg))
+    named = re.findall(r"""font-family(?::\s*|=)(['"]?[^;"'>]+)""", svg)
+    short = re.findall(r"""font:[^;"]*?[\d.]+p[xt]\s+([^;"]+)""", svg)
+    fams = {f.strip(" '\"") for f in named + short}
     rep("font", fams <= {"Arial"}, f"{sorted(fams) or 'none'} (Arial expected)")
 
-    bg = re.search(r"<rect[^>]*(?:fill|fill:)\s*[=:]?\s*['\"]?#?(?:ffffff|FFFFFF)", svg) or re.search(
-        r"fill:\s*#FFFFFF", svg, re.I)
+    # A white shape, not white text: matplotlib draws the background as a path.
+    bg = re.search(r"""<(?:rect|path|polygon)\b[^>]*fill\s*[:=]\s*['"]?\s*"""
+                   r"(?:#fff(?:fff)?\b|white\b)", svg, re.I)
     rep("background", bool(bg), "white background rect found" if bg else "no white background rect")
 
     cols = {c.upper() for c in re.findall(r"(?:fill|stroke)[:=]\s*['\"]?\s*(#[0-9a-fA-F]{6})", svg)}

@@ -16,20 +16,27 @@ claim strength, or a reordered argument. Read the diff as well.
 """
 import re
 import sys
+import unicodedata
 from collections import Counter
 
 # A unit must end at a letter boundary, so "12 samples" is not "12 s".
-UNIT = r"(?:\s?(?:%|°C|°F|[kMGT]b|bp|[kMG]B|kDa|cM|×|x|-?fold|Hz|kg|mg|µg|ng|mL|µL|nM|µM|mM|min|h|s|d)(?![A-Za-z]))?"
+# Both micro signs (U+00B5 and Greek mu) occur in real text.
+UNIT = (r"(?:\s?(?:%|°C|°F|[kKMGT]bp|[kMGT]b|bp|[kMG]B|kDa|cM|×|x|-?fold|Hz"
+        r"|kg|mg|[µμ]g|ng|mL|[µμ]L|nM|[µμ]M|mM|min|h|s|d)(?![A-Za-z]))?")
 # Thousands groups only, so "n = 12, p" does not keep the comma.
-NUM = r"(?<![\w.])[-+−]?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][-+]?\d+)?"
+# ASCII boundaries: Python's \w also matches Chinese characters.
+NUM = (r"(?<![A-Za-z0-9_.])[-+−]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)"
+       r"(?:[eE][-+]?\d+)?")
+SUPERSCRIPT = re.compile(r"[⁺⁻]?[⁰¹²³⁴-⁹]+")
 
 PATTERNS = {
     "numbers": re.compile(NUM + UNIT),
     "comparisons": re.compile(r"(?:\b[PpQq]|\bFDR|\bOR|\bHR|\bCI)\s*[<>=≤≥]\s*[-+]?\d[\d.eE-]*"),
-    "hgvs": re.compile(r"\b[cgmnpr]\.[A-Za-z0-9_>*+\-?=()]+"),
-    "rsid": re.compile(r"\brs\d+\b"),
+    "hgvs": re.compile(r"\b[cgmnpr]\.[A-Za-z0-9_>*+\-?=()]+", re.A),
+    "rsid": re.compile(r"\brs\d+\b", re.A),
     "accession": re.compile(
-        r"\b(?:NM|NP|NR|NC|NG|XM|XP|ENST|ENSG|ENSP|GCA|GCF|SRR|SRX|SRP|ERR|PRJNA|PRJEB|SAMN|GSE|GSM|VCV|RCV|SCV|MIM)[_:]?\d+(?:\.\d+)?"
+        r"\b(?:NM|NP|NR|NC|NG|XM|XP|ENST|ENSG|ENSP|GCA|GCF|SRR|SRX|SRP|ERR|PRJNA|PRJEB|SAMN|GSE|GSM|VCV|RCV|SCV|MIM)[_:]?\d+(?:\.\d+)?",
+        re.A,
     ),
     "doi": re.compile(r"10\.\d{4,9}/[^\s\"<>)\]]+"),
     "pmid": re.compile(r"PMID:?\s*\d+"),
@@ -43,16 +50,20 @@ PATTERNS = {
     "figref": re.compile(
         r"\b(?:Supplementary\s+)?(?:Fig(?:ure)?s?\.?|Tables?)\s*S?\d+[A-Za-z]?", re.I
     ),
-    "symbol": re.compile(r"\b[A-Z][A-Z0-9]{2,}\b"),
+    "symbol": re.compile(
+        r"\b(?:[A-Z][A-Z0-9]{2,}|GRCh\d+|hg\d+|chr(?:\d+|X|Y|MT?))\b", re.A),
 }
 
 
 # An en dash is a minus sign only when no digit or word precedes it, so 5-10 stays a range.
-EN_DASH_SIGN = re.compile(r"(?<![\w.)])(?<!\w\s)\u2013(?=\d)")
+EN_DASH_SIGN = re.compile(r"(?<![A-Za-z0-9_.)])(?<!\d\s)\u2013(?=\d)")
 
 
 def tokens(text: str, kind: str) -> Counter:
     pat = PATTERNS[kind]
+    # Keep exponents apart from the base, so 10 with superscript 5 is not 105.
+    text = SUPERSCRIPT.sub(
+        lambda m: "^" + unicodedata.normalize("NFKC", m.group()), text)
     if kind == "numbers":
         text = EN_DASH_SIGN.sub("-", text)
     out = Counter()

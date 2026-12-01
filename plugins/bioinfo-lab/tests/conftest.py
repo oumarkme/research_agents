@@ -16,7 +16,9 @@ def script(rel):
 def run(rel, *args, env=None):
     """Runs a script with `python -I`; returns CompletedProcess with text output."""
     return subprocess.run(
-        [sys.executable, "-I", "-X", "utf8", str(script(rel)), *map(str, args)],
+        # -I ignores PYTHONDONTWRITEBYTECODE, so -B keeps __pycache__ out.
+        [sys.executable, "-I", "-B", "-X", "utf8", str(script(rel)),
+         *map(str, args)],
         capture_output=True, text=True, encoding="utf-8", env=env,
     )
 

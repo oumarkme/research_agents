@@ -90,7 +90,8 @@ def scale_fill_lab(**kw):
 
 def _ext(file: str) -> str:
     ext = os.path.splitext(file)[1].lower()
-    assert ext in (".jpg", ".jpeg", ".pdf", ".svg"), "use .jpeg (default), .pdf (publication), or .svg (on request)"
+    assert ext in (".jpg", ".jpeg", ".pdf", ".svg", ".png"), (
+        "use .jpeg (default), .pdf (publication), or .svg or .png (on request)")
     return ext
 
 
@@ -102,6 +103,15 @@ def _fix_svg(file: str):
     svg = re.sub(r"font-family:\s*'?[^;\"']*'?", "font-family: Arial", svg)
     with open(file, "w", encoding="utf-8") as fh:
         fh.write(svg)
+
+
+def _flatten_png(file: str):
+    """Rewrites matplotlib's RGBA PNG as opaque RGB for check_png.py."""
+    from PIL import Image
+
+    with Image.open(file) as image:
+        rgb = image.convert("RGB")
+    rgb.save(file, dpi=(DPI, DPI))
 
 
 def apply_hatch(fig) -> int:
@@ -124,12 +134,13 @@ def apply_hatch(fig) -> int:
         if isinstance(o, Patch):
             fc = o.get_facecolor()
             hexc = to_hex(fc[:3]).upper() if fc[3] > 0 else None
-            if hexc in HATCH and HATCH[hexc]:
+            # A hatched fill is opaque, so translucent patches stay as drawn.
+            if fc[3] == 1 and hexc in HATCH and HATCH[hexc]:
                 style(o, hexc)
                 n += 1
             continue
         fcs = o.get_facecolor()
-        if len(fcs) == 0:
+        if len(fcs) == 0 or (fcs[:, 3] < 1).any():
             continue
         verts = [p.vertices for p in o.get_paths()]
         cols = [to_hex(fcs[i % len(fcs)][:3]).upper() for i in range(len(verts))]
@@ -144,6 +155,14 @@ def apply_hatch(fig) -> int:
                 style(sub, c)
                 n += 1
             o.axes.add_collection(sub, autolim=False)
+        if len(o.get_edgecolor()):  # the split drops outlines: redraw them
+            outline = PolyCollection(
+                verts, closed=True, facecolors="none",
+                edgecolors=o.get_edgecolor(), linewidths=o.get_linewidths(),
+                transform=o.get_transform(), zorder=o.get_zorder(),
+                clip_on=o.get_clip_on())
+            outline.set_clip_path(o.get_clip_path())
+            o.axes.add_collection(outline, autolim=False)
         o.remove()
     return n
 
@@ -157,6 +176,7 @@ def save_fig(plot, file: str, height_mm: float = 70, width_mm: float = 88, raste
           elements) are rasterized at DPI; full Okabe-Ito colors, with `hatch=True` adding a texture to filled
           groups by fill color (see above); set `linetype`/`shape` per group by hand for lines and points.
     .svg  only on request: vector, live text written as Arial, same rasterization rule as PDF.
+    .png  only on request: RGB at DPI.
     """
     ext = _ext(file)
     assert width_mm <= 88 and height_mm <= 247
@@ -179,6 +199,8 @@ def save_fig(plot, file: str, height_mm: float = 70, width_mm: float = 88, raste
         sv.figure.savefig(**sv.kwargs)
     if ext == ".svg":
         _fix_svg(file)
+    elif ext == ".png":
+        _flatten_png(file)
     print(f"wrote {file} ({width_mm} x {height_mm} mm, {'JPEG %d dpi' % JPEG_DPI if jpg else ext[1:].upper()}, "
           f"font {FIG_FONT}, {n_raster} rasterized layer(s), {n_hatch} hatched fill(s))")
 
@@ -204,7 +226,7 @@ def mpl_style():
 
 
 def save_mpl(fig, file: str, height_mm: float = 70, width_mm: float = 88):
-    """Exact-size .jpeg (default, 300 dpi), .pdf (publication), or .svg (on request) from a matplotlib figure.
+    """Exact-size .jpeg (default), .pdf, .svg, or .png from a matplotlib figure.
 
     Create it with figsize=(88/25.4, h/25.4) and constrained layout; pass rasterized=True to dense artists
     (affects PDF/SVG only; the JPEG is a bitmap anyway).
@@ -219,4 +241,6 @@ def save_mpl(fig, file: str, height_mm: float = 70, width_mm: float = 88):
         fig.savefig(file, format=ext[1:], dpi=DPI, facecolor="white")
     if ext == ".svg":
         _fix_svg(file)
+    elif ext == ".png":
+        _flatten_png(file)
     print(f"wrote {file} ({width_mm} x {height_mm} mm, font {FIG_FONT})")

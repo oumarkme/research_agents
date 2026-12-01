@@ -13,6 +13,7 @@ Exit status: 0 ok, 2 failed.
 import os
 import posixpath
 import re
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -94,6 +95,7 @@ def number_slides(deck):
             for info, data in parts:
                 data = changed.get(info.filename, data)
                 dst.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+        shutil.copymode(deck, tmp)  # mkstemp creates files with mode 0600
         os.replace(tmp, deck)
     finally:
         if os.path.exists(tmp):

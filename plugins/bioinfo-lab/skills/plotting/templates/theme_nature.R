@@ -103,13 +103,22 @@ tex_scales <- function(lv) {
 #   .pdf  publication: vector, fonts embedded (cairo_pdf); wrap dense layers in rast(); full Okabe-Ito colors plus
 #         texture (tex_scales, lab_linetype, lab_shape) so groups survive gray printing.
 #   .svg  only on request: live text, font name written as Arial (metric-compatible with Liberation Sans/Arimo).
+#   .png  only on request: 600 dpi (ragg).
 save_fig <- function(plot, file, height_mm = 70, width_mm = 88) {
-  stopifnot(width_mm <= 88, height_mm <= 247, grepl("\\.(jpe?g|pdf|svg)$", file, ignore.case = TRUE))
+  stopifnot(width_mm <= 88, height_mm <= 247,
+            grepl("\\.(jpe?g|pdf|svg|png)$", file, ignore.case = TRUE))
   if (grepl("\\.jpe?g$", file, ignore.case = TRUE)) {
     ragg::agg_jpeg(file, width = width_mm, height = height_mm, units = "mm", res = jpeg_dpi, quality = 95, background = "white")
+  } else if (grepl("\\.png$", file, ignore.case = TRUE)) {
+    ragg::agg_png(file, width = width_mm, height = height_mm, units = "mm",
+                  res = 600, background = "white")
   } else if (grepl("\\.pdf$", file, ignore.case = TRUE)) {
     # cairo_pdf resolves families through fontconfig, which does not know the registered "FigSans" alias
     plot <- plot + theme(text = element_text(family = .fig_family))
+    # ggplot2 4 takes the default geom_text family from the theme geom element.
+    if (utils::packageVersion("ggplot2") >= "4.0.0") {
+      plot <- plot + theme(geom = element_geom(family = .fig_family))
+    }
     grDevices::cairo_pdf(file, width = width_mm / 25.4, height = height_mm / 25.4, family = .fig_family, bg = "white")
   } else {
     svglite::svglite(file, width = width_mm / 25.4, height = height_mm / 25.4, bg = "white")

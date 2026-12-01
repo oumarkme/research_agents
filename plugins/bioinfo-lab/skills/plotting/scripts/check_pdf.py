@@ -50,7 +50,9 @@ def check(path: str, outdir: str) -> bool:
     types = {" ".join(r[1:3]) if r[1] == "CID" else r[1] for r in rows if len(r) > 1}
     rep("fonts embedded", len(emb) == len(rows), f"{len(emb)}/{len(rows)} embedded")
     rep("no Type 3", not any("Type 3" in f for f in fonts), "; ".join(sorted(types)) or "no text")
-    fams = {re.sub(r"^[A-Z]{6}\+", "", r[0]).split("-")[0] for r in rows}
+    # Drop the subset tag, the style, and the "MT" or "PSMT" foundry suffix.
+    names = (re.sub(r"^[A-Z]{6}\+", "", r[0]) for r in rows)
+    fams = {re.sub(r"(PS)?MT$", "", re.split(r"[-,]", n)[0]) for n in names}
     rep("font family", len(fams) <= 1, ", ".join(sorted(fams)) or "none")
     name = os.path.basename(path)
     rep("file name", not BAD_NAME.match(name), name + " (no figure numbers / ordering prefixes)")

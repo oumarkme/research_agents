@@ -15,7 +15,7 @@ The humanizer pass must not change these. No study has measured how often humani
 | Code | inline code and fenced blocks | `code` |
 | Headings | `## Variant filtering` | `heading` |
 | Figure and table references | Table 2, Figure S3 | `figref` |
-| Symbols and abbreviations | BRCA2, GRCh38, GWAS | `symbol` |
+| Symbols and abbreviations | BRCA2, GRCh38, hg19, chr1, GWAS | `symbol` |
 
 ## Procedure
 
