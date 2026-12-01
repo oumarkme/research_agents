@@ -16,7 +16,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 | Statistics | `study-design`, `association-studies`, `omics-statistics-and-batch`, `deep-learning-genomics` |
 | Planning and data | `sample-and-assay-planning`, `research-planning`, `data-stewardship`, `analysis-log` |
 | Research conduct | `research-ethics`, `animal-research-ethics-3rs`, `access-benefit-sharing-and-data-governance`, `open-science-reproducible-paper`, `trusted-sources`, `current-methods-lookup`, `ai-tools-in-analysis` |
-| Writing and figures | `writing`, `humanizer`, `translator`, `plotting`, `slides`, `project-readme`, `stakeholder-communication` |
+| Writing and figures | `writing`, `humanizer`, `translator`, `plotting`, `slides`, `office-files`, `project-readme`, `stakeholder-communication` |
 
 ## By user type
 
@@ -36,6 +36,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 | Anyone needing one fact or reference | "Is this PMID real?" | `trusted-sources`, `current-methods-lookup` |
 | Anyone needing a translation | "Translate this abstract" (target language as the user states it) | `translator` |
 | Anyone needing slides, a talk, or a figure | "Make a 10-minute talk" (PowerPoint by default, HTML on request) | `slides`, `plotting` |
+| Anyone needing a Word, Excel, or PowerPoint file | "Put this table in an Excel file" | `office-files`, `slides` for decks |
 | Anyone needing a literature review | "What is known about this gene?" | `literature-review`; `trusted-sources` |
 | Anyone asking about plugin version or updates | "Is there a newer version?" | `update` |
 | Anyone versioning or committing a software project | "Commit this fix and bump the version" | `git-versioning` |
