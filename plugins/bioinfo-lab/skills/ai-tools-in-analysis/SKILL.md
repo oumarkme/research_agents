@@ -37,4 +37,4 @@ Hallucinated functions or citations, sycophancy, plausible but wrong logic, sile
 ## Record and report
 `analysis-log`: tool and model, version or date, purpose, prompt, files touched, verification, checker, plus question, retrieval date, sources, not verified, recheck date. Commit AI code with its test. Disclosure: `humanizer/references/disclosure.md`.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

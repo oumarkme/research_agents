@@ -39,4 +39,4 @@ Check: release date, maintenance, fit.
 ## Record and report
 `analysis-log`: question, date, sources, version, not verified, recheck date. Report sizes before and after, manifest path, verification, deletions and approver. Ask first: raw or only-copy deletion, lossy compression, external destinations.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

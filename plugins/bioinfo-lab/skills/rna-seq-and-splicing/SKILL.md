@@ -18,7 +18,7 @@ Quantify and test expression, splicing, or fusions in bulk RNA-seq.
 7. Human rare-disease outliers: controls of the same tissue, kit, and batch; the gene must be expressed in the tissue.
 
 ## Find current information
-Follow `current-methods-lookup`. Ask: which aligner, quantifier, differential expression, splicing, and fusion methods fit this organism and sample size; which annotation release; minimum controls for outlier methods. Sources in order: official docs, vignettes, release notes; the annotation body page; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/`.
+Follow `current-methods-lookup`. Ask: which aligner, quantifier, differential expression, splicing, and fusion methods fit this organism and sample size; which annotation release; minimum controls for outlier methods. Sources in order: official docs, vignettes, release notes; the annotation body page; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/where-to-look.md`.
 
 ## Verify
 * Strandedness agrees across samples and with the kit.

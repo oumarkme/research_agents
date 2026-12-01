@@ -18,7 +18,7 @@ Set reference, ploidy, and genotype coding for non-human data.
 7. Files: VCF GT of true ploidy; dosage matrix with the counted allele stated. Check tools that assume diploid human chromosomes.
 
 ## Find current information
-Follow `current-methods-lookup`. Ask: which reference and annotation the species community uses; which polyploid, GBS, and assembly tools fit this ploidy. Sources in order: official docs and release notes; species consortium page; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/`.
+Follow `current-methods-lookup`. Ask: which reference and annotation the species community uses; which polyploid, GBS, and assembly tools fit this ploidy. Sources in order: official docs and release notes; species consortium page; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/where-to-look.md`.
 
 ## Verify
 * Replicate libraries give concordant dosages.

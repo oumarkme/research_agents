@@ -39,4 +39,4 @@ Check: version matches ours; fix confirmed.
 ## Record and report
 `analysis-log`: question, date retrieved, sources, version, not verified, recheck date. Report failing step, exit status, first error line, evidence, fix, rerun result. Ask first if the fix needs root or deleting outside your directory; corrupt read-only raw data are reported, not repaired.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

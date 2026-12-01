@@ -24,7 +24,7 @@ Follow `current-methods-lookup`. Ask: which callers fit this data type and depth
 
 ## Verify
 
-* Human: score against the GIAB SV truth set by type and size bin, inside and outside benchmark regions, on its build. Other species: replicates, pedigrees, an assembly of the same individual, PCR on a subset.
+* Human: score against the GIAB SV truth set by type and size bin within its benchmark regions, on its build; report calls outside them as unscored. Other species: replicates, pedigrees, an assembly of the same individual, PCR on a subset.
 * Trio inheritance fits; a second caller agrees.
 * Accuracy far below earlier runs, or a batch-wide shift, means the reference set needs fixing.
 

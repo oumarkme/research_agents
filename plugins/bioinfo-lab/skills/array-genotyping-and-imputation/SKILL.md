@@ -18,7 +18,7 @@ Turn array or low-pass data into QC-passed, build-consistent genotypes and imput
 7. Human data whose consent bars external servers: impute locally, not on a public server.
 
 ## Find current information
-Follow `current-methods-lookup`. Ask: which phasing and imputation tools suit this sample size; which panels fit this ancestry or species; which QC protocol is current. Sources in order: official docs and release notes; panel documentation; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/`.
+Follow `current-methods-lookup`. Ask: which phasing and imputation tools suit this sample size; which panels fit this ancestry or species; which QC protocol is current. Sources in order: official docs and release notes; panel documentation; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/where-to-look.md`.
 
 ## Verify
 * Mask typed variants, impute, report concordance by MAF bin; low means wrong panel, build, or strand.

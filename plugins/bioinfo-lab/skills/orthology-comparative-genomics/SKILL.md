@@ -25,7 +25,7 @@ Follow `current-methods-lookup`. Ask: (1) which orthology method and release; (2
 * Re-annotate a subset with one pipeline; family change should persist.
 * Re-run with another method or tree and compare.
 * Unassigned-gene fraction should be similar across comparable species; an outlier flags annotation or divergence.
-* Family gene counts must sum to the proteome totals.
+* Orthogroup gene counts plus unassigned genes must equal the input proteome totals.
 
 ## Failure modes
 * Annotation differences read as family change.

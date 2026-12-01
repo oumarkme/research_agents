@@ -35,4 +35,4 @@ Check: release date, build, fit to our platform.
 ## Record and report
 Table row: key (chrom, pos, ref, alt, build), sample, reviewer, date, browser version, tracks, settings, evidence counts, call, reason, screenshot path. Append; never overwrite. `analysis-log`: question, date, sources, version, not verified, recheck date.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

@@ -19,7 +19,7 @@ Link protein or metabolite levels to genotype.
 8. Factor models are exploratory, not causal (judgment); few samples with many features overfit.
 
 ## Find current information
-Follow `current-methods-lookup`. Ask: which normalization, imputation, colocalization, and MR methods fit this platform; the identifier release; public pQTL atlases for this tissue. Sources in order: platform and software docs; repository and atlas pages; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/`.
+Follow `current-methods-lookup`. Ask: which normalization, imputation, colocalization, and MR methods fit this platform; the identifier release; public pQTL atlases for this tissue. Sources in order: platform and software docs; repository and atlas pages; recent independent benchmarks (PubMed, Europe PMC); preprints, labeled. Check date, maintenance, benchmark, fit. Seeds: `references/where-to-look.md`.
 
 ## Verify
 * Replicates and pooled QC samples cluster; no run-order trend.

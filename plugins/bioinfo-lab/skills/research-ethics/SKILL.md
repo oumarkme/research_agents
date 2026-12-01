@@ -11,5 +11,5 @@ description: 'Use when handling human, animal, or plant-germplasm data or sample
 * Animals: approval from the institutional animal care committee, and the 3Rs (replace, reduce, refine).
 * Germplasm: check material transfer agreements and benefit-sharing rules (ITPGRFA, Nagoya Protocol) before moving or publishing material.
 * Authorship: ICMJE criteria (substantial contribution, drafting or revising, final approval, accountability). Agree on author order at project start.
-* AI tools: they cannot be authors. Disclose use beyond copy editing in the Methods or acknowledgments, as ICMJE and Springer Nature require; check the target journal's current policy. Do not paste unpublished manuscripts under review, patient data, or confidential grants into external AI tools.
+* AI tools: they cannot be authors. Disclose AI use, including writing help, where the target journal asks (ICMJE puts writing help in the acknowledgments); journals differ on copy editing, so check the current policy (`humanizer/references/disclosure.md`). Do not paste unpublished manuscripts under review, patient data, or confidential grants into external AI tools.
 * If a step may breach consent, law, or policy, stop and ask the user. Do not decide it yourself.

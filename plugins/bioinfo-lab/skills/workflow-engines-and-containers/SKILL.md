@@ -41,4 +41,4 @@ Check: release date, maintenance, fit to our host.
 ## Record and report
 `analysis-log`: question, date retrieved, sources, version chosen, not verified, recheck date. Report engine and version, pipeline revision, image digests, config, parameters, full command, run reports.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

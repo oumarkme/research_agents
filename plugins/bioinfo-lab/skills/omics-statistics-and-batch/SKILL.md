@@ -41,4 +41,4 @@ Check: release date, maintenance, benchmark data like ours.
 ## Record and report
 `analysis-log`: question, date, sources, versions, not verified, recheck date. Report n per group and batch, the batch-by-condition table, formula, normalization, filter, FDR method and test count, effect sizes with intervals, seeds.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

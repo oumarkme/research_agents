@@ -41,4 +41,4 @@ Check: release date, maintenance, scale.
 ## Record and report
 `analysis-log`: question, date, sources, versions, not verified, recheck date. Report inputs with checksums, build, key definition, row counts per step, assertions. Ask first if build unknown, key not unique, or memory over plan.
 
-Seeds: `references/`.
+Seeds: `references/where-to-look.md`.

@@ -14,13 +14,13 @@ Turn sequence or array data into star-allele and HLA genotypes, map them to phen
 3. Unphased data: report ambiguous diplotypes as such.
 4. HLA: method by data type; report two fields with the nomenclature release. Low depth at typing exons is a no call.
 5. Phenotype comes from the current guideline and allele definitions; record versions.
-6. Choose pairs by population allele frequency and evidence level (CPIC A/B; PharmGKB level 1A/1B); see `references/pgx-hla.md`.
+6. Choose pairs by population allele frequency and evidence level (CPIC A/B; PharmGKB level 1A/1B).
 7. Stop and ask: unknown copy number in a clinical request; HLA call disagrees with clinical typing; any return of results.
 
 ## Find current information
 Per `current-methods-lookup`, ask: which matcher and allele definition release are current; which structure-aware caller is benchmarked independently; which HLA typer suits this data; which guideline version applies.
 Sources in order: CPIC, PharmGKB/ClinPGx, PharmVar, IPD-IMGT/HLA and tool docs; independent benchmarks of recent years (PubMed, Europe PMC); preprints, labeled. Retrieve guidelines on the day of use.
-Check date and ancestry. See `references/where-to-look.md`.
+Check date and ancestry. See `references/where-to-look.md`; input and HLA checks are in `references/pgx-hla.md`.
 
 ## Verify
 * Lab-owned truth set with clinical or orthogonal typing (SBT, NGS, long-range PCR, copy-number assay) covering the reported alleles; concordance per locus, no-calls separate.

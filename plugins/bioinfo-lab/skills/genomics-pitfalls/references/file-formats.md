@@ -12,6 +12,6 @@
 | bgzip + tabix index | Compressed, indexed text | gzip is not bgzip; indexing needs bgzip and sorted input |
 | PLINK `.bed/.bim/.fam` | Binary genotypes | The `.bed` here is not a BED interval file; allele order in `.bim` |
 | PLINK 2 `.pgen/.pvar/.psam` | Genotypes, dosages | Different from PLINK 1 files |
-| Numeric genotype matrix (0/1/2, HapMap) | Marker calls for plants and animals | State coded allele, missing code, and marker order |
+| Genotype matrix (numeric 0/1/2, or nucleotide-coded HapMap) | Marker calls for plants and animals | State coded allele, missing code, and marker order |
 | bedGraph, bigWig | Signal tracks | Build and coordinate base |
 | BrAPI JSON, MIAPPE sheets | Breeding trial data and metadata | Keep IDs identical to the genotype files |

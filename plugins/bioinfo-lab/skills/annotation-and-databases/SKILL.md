@@ -14,7 +14,7 @@ Add consequence, HGVS, frequency, scores, and clinical evidence to normalized va
 3. Transcript. Human: MANE (Select, plus Plus Clinical). Other species: the reference's annotation release. Use versioned IDs. One row per variant by a stated rule; keep the per-transcript table.
 4. Frequency: version and subset in the column name. Human dominant filtering uses a filtering allele frequency, not raw AF; add local frequency as a second column. Other species: project cohort. "Absent" is not "rare": check filters and coverage.
 5. Scores: keep raw score, tool version, transcript. Thresholds come from `variant-interpretation`.
-6. Constraint metrics support only a loss-of-function mechanism; state the release.
+6. Constraint is specific to a mechanism: loss-of-function constraint (pLI, LOEUF) bears on loss of function, missense constraint on missense variants. State the release.
 7. ClinVar: keep release date, review status, conflicts, submitter count.
 8. Re-annotate after a build change; never lift columns.
 9. Stop and ask: no MANE transcript; tools disagree on an indel.
