@@ -33,8 +33,8 @@ prs.save("my-talk.pptx")
 | Layout | Placeholders (`idx`) | Use |
 |---|---|---|
 | Title Slide | title (0), subtitle (1) | first slide; no slide number |
-| Title and Content | title (0), content (1) | lists, figures, tables |
-| Section Header | title (0), text (1) | section breaks and the closing slide |
+| Title and Content | title (0), content (1) | lists, figures, tables, References (last) |
+| Section Header | title (0), text (1) | section breaks and the thank-you slide |
 | Blank | none | full-slide figures or free layouts |
 
 ## Design
@@ -45,6 +45,7 @@ prs.save("my-talk.pptx")
 * Pictures: set the width or the height, not both, and check that the other one fits.
 * Tables: use native tables in the template's "Light Style 1" (`python-pptx` applies a filled style): `table._tbl.tblPr[0].text = "{9D7B26C5-4107-4FEC-AEDC-1716B250A1EF}"`.
 * Remove unused placeholders. Text does not shrink or flow to a new slide when a library writes it, so split crowded slides.
+* References: one entry per paragraph, alphabetical; continue on a second slide when they do not fit.
 * Equations: insert them in PowerPoint's equation editor, or place a rendered image and say so.
 * Footer or date: PowerPoint's Insert > Header & Footer; add them only on request.
 
