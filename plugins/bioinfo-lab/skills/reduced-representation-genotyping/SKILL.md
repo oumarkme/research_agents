@@ -15,7 +15,7 @@ Turn sparse, low-depth sequencing into a marker set with measured error and miss
 4. Duplicated or polyploid genomes: use `polyploid-genotyping-dosage`.
 5. Filter samples, genotypes, and markers; read limits from plotted distributions and replicate concordance.
 6. Randomize samples over plates; add replicates and a control to each plate.
-7. Low-coverage data: impute from a panel of the same population, then hand off to `genomic-prediction`.
+7. Low-coverage data: impute from a panel of the same population (panel choice and accuracy checks: `array-genotyping-and-imputation`); for prediction, hand off to `genomic-prediction`.
 
 ## Find current information
 Per `current-methods-lookup`, ask: which pipeline suits our organism and reference status; which enzymes fit our genome; what coverage imputation needs; which benchmark compares methods.

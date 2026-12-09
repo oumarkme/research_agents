@@ -2,11 +2,11 @@
 
 Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.13.2 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.13.3 · License: MIT · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
-It adds six agents, each behind one forked skill, and one hook that enforces the version and commit rules; no servers or settings. It never reads your `CLAUDE.md`.
+It adds six agents, each behind one forked skill, and one hook that enforces the version and commit rules; no servers or settings. It never edits your `CLAUDE.md` unless you run `/bioinfo-lab:claude-md-setup`.
 
 ## Install
 
@@ -86,7 +86,7 @@ Skills supply the know-how; agents set the model, effort, and tools. Most work s
 | `consultant` | `second-opinion` | opus, high | read-only, web, Bash for small experiments | `lab-rules`, `coding-style`, `genomics-pitfalls`, `troubleshooting-failed-jobs` |
 | `pipeline-runner` | `long-analysis-job` | sonnet, medium | all | `lab-rules`, `genomics-pitfalls`, `sequencing-pipelines`, `troubleshooting-failed-jobs` |
 
-`lab-team` explains when to use these, Claude Code's built-in `Explore`, `Plan`, `general-purpose`, and `web-fetch`, and `/code-review`. A subagent starts with no conversation history, and multi-agent runs used about 15 times the tokens of a chat, so delegate only parallel or bulky work. The Claude web app's chat ignores plugin agents, so the six forked skills there run without their agent's model, effort, and tool settings (not tested); Cowork and Claude Code load them.
+`lab-team` explains when to use these, Claude Code's built-in `Explore`, `Plan`, `general-purpose`, and `web-fetch`, and `/code-review`. A subagent starts with no conversation history, and multi-agent runs use many times the tokens of a single chat, so delegate only parallel or bulky work. The Claude web app's chat ignores plugin agents, so the six forked skills there run without their agent's model, effort, and tool settings (not tested); Cowork and Claude Code load them.
 
 ### Clean git history
 
@@ -103,7 +103,7 @@ Write and debug with Sonnet as the main model (`/model sonnet`, effort medium). 
 ## Design principles
 
 1. As few restrictions as possible; the model does what it is good at.
-2. No handling of environment, safety, resource limits, privacy, data governance, or reply language. You set those in your own `CLAUDE.md`.
+2. No handling of environment, safety, resource limits, privacy, or reply language. You set those in your own `CLAUDE.md`.
 3. One hook only, the git guard that enforces `git-versioning`. No other hooks, no `userConfig`, plugin `settings.json`, permission rules, or site-specific values.
 4. One setup skill, `claude-md-setup`.
 5. You own your data decisions.

@@ -28,7 +28,7 @@ Search: software docs and release notes, recent reviews in PubMed, labeled prepr
 * QQ plot and inflation calibrated; compare raw plot values with adjusted means.
 * Permuted genotype labels give no hits.
 * Known-answer: spike a simulated QTL into real genotypes and recover it.
-* QTL replicate in the validation set; edge effects overstate.
+* QTL replicate in the validation set; report effects from it, because discovery effects are overstated (winner's curse).
 
 ## Failure modes
 * Unmodeled gradient called a QTL.

@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.13.3 (2026-12-09)
+
+* Fixed findings from a full read of all 91 skills: one source-label vocabulary (`verified`, `snippet`, `blocked`) across lookup skills; pointers to `independent-review`, `second-opinion`, `long-analysis-job`, and the ethics and data-governance skills where a step needs them; broken reference paths; duplicated sections and seed lines; stale text about hooks and `CLAUDE.md` in the READMEs and design notes; and hard-coded versions and limits that should be looked up.
+
 ## 2.13.2 (2026-12-09)
 
 * `evals/run.sh` copies the suite into the plugin for the run instead of linking it, because `claude plugin eval` now refuses a link that points outside the plugin. It copies results back to `evals/results/` (git-ignored) and removes the copy.

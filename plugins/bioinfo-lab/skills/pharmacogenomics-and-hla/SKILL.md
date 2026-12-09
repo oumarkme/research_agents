@@ -14,7 +14,7 @@ Turn sequence or array data into star-allele and HLA genotypes, map them to phen
 3. Unphased data: report ambiguous diplotypes as such.
 4. HLA: method by data type; report two fields with the nomenclature release. Low depth at typing exons is a no call.
 5. Phenotype comes from the current guideline and allele definitions; record versions.
-6. Choose pairs by population allele frequency and evidence level (CPIC A/B; PharmGKB level 1A/1B).
+6. Choose pairs by population allele frequency and the current top CPIC and ClinPGx evidence levels (look them up).
 7. Stop and ask: unknown copy number in a clinical request; HLA call disagrees with clinical typing; any return of results.
 
 ## Find current information

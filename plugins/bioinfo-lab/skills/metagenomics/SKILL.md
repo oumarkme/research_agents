@@ -37,4 +37,4 @@ Failure: fix controls or pipeline first, then rerun.
 ## Record and report
 Analysis-log: question, date, sources, versions, not verified, recheck date. Report samples, controls, kits, host reference, databases, versions, read counts per step.
 
-Seeds: `references/where-to-look.md`, `metagenomics-checks.md`.
+Seeds: `references/where-to-look.md`, `references/metagenomics-checks.md`.

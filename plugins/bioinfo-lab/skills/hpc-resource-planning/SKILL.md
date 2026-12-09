@@ -38,6 +38,6 @@ Check: release date, fit to our data size and hardware.
 * Repeated reads from network storage (low CPU use).
 
 ## Record and report
-`analysis-log`: question, date retrieved, sources, version chosen, not verified, recheck date. Report pilot numbers, requested cores, memory, disk, GPUs, expected wall time, and the core total. Ask before exceeding stated cores, half of RAM, all GPUs, or near-full temp space.
+`analysis-log`: question, date retrieved, sources, version chosen, not verified, recheck date. Report pilot numbers, requested cores, memory, disk, GPUs, expected wall time, and the core total. Ask before exceeding the core, memory, GPU, or temp-space limits set in the user's CLAUDE.md or by the host.
 
 Seeds: `references/where-to-look.md`.

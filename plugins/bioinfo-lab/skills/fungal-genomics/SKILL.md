@@ -6,7 +6,7 @@ description: 'Use when assembling, annotating, or comparing fungal genomes. Not 
 # Fungal genomics
 
 ## Capability
-Fungal genomes assembled, annotated, and compared with stated ploidy, purity, and annotation evidence. No fungus-specific guideline found; state choices as defaults.
+Fungal genomes assembled, annotated, and compared with stated ploidy, purity, and annotation evidence. No fungus-specific guideline was found when this skill was written; look again (`current-methods-lookup`) and, if none, state choices as defaults.
 
 ## Decide
 1. Record species, ploidy, strain, expected size, culture purity. Screen for bacterial or host contamination.

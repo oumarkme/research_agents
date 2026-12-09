@@ -9,7 +9,7 @@ description: 'Use when computing PCA, ancestry, admixture, kinship, IBD, Fst, or
 Describe structure, ancestry, relatedness, and selection from genotypes in any organism.
 
 ## Decide
-1. SNP set: biallelic autosomal, one build, stated call-rate and MAF filters, palindromic sites checked. Compare cohort allele frequencies.
+1. SNP set: biallelic autosomal, one build, stated call-rate and MAF filters, palindromic sites checked. Compare cohort allele frequencies with the reference panel to catch strand and build errors.
 2. Relatedness before structure. Kinship cutoffs assume an outbred diploid; for inbred or selfing lines, choose an inbreeding-aware relatedness estimator and look up its cutoffs with `current-methods-lookup` (judgment).
 3. PCA on unrelated, LD-pruned samples. Project relatives and references with the same SNPs and orientation; correct projection shrinkage.
 4. Ancestry. Human: project onto a public panel; add local samples if none represents the study (judgment). Other species: a species panel or the project's own samples.

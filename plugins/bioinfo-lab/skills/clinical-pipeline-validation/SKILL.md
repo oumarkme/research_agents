@@ -26,11 +26,11 @@ Follow `current-methods-lookup`. Ask: which standard applies (accreditor, ISO, s
 * Known-answer run meets pre-set criteria.
 * Repeats agree across days and operators.
 * Orthogonal assay confirms calls per class, including difficult regions.
-* A deliberate container change reproduces locked results; if not, stop.
+* Re-pulling the locked container by digest reproduces the locked results; if not, stop.
 
 ## Failure modes
 * Recall quoted for high-confidence regions only.
-* Thresholds set on the claim samples; no limits stated for difficult genes.
+* Thresholds tuned on the validation samples; no limits stated for difficult genes.
 * Undocumented minor updates; kit or build differs from production.
 
 ## Record and report

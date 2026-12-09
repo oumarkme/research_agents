@@ -1,6 +1,6 @@
 # Domain block template
 
-Put this at the end of a domain SKILL.md. Fill the angle brackets. Name no tool, version, or threshold.
+Put this at the end of a domain SKILL.md. Fill the angle brackets. Name no tool version, release, or threshold.
 
 ```
 ## Find current information

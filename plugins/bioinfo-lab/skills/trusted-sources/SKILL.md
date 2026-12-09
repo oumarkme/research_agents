@@ -27,7 +27,7 @@ Route in this order: official API, client package, MCP server, bulk download wit
 1. State the question and the public identifiers you will query.
 2. Pick the file from the catalog below (or `routing.md`) and query Tier 1. For literature, run at least two differently worded searches before reporting that nothing exists.
 3. Verify each reference: the PMID or DOI resolves (PubMed or Crossref), and title and year match. Never cite from memory or an AI summary.
-4. Read enough to support the claim; an abstract supports only what it states. Label each item `fetched` (full record or text read), `snippet` (excerpt or abstract only), or `blocked` (paywall, login, 403).
+4. Read enough to support the claim; an abstract supports only what it states. Label each item `verified` (full record or text read), `snippet` (excerpt or abstract only), or `blocked` (paywall, login, 403).
 5. Report item, tier, label, access level, database release or genome build, and date queried. List what you could not find or verify last, with the reason.
 
 Access levels: `open` (no login), `key` (free registration or API key), `controlled` (application and data use agreement), `licensed` (fee or restricted terms).

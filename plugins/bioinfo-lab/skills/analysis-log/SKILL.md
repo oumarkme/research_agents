@@ -24,7 +24,7 @@ Goal: a fresh session or agent resumes in minutes, and every reported number tra
 * One step at a time. Save or commit after each step, and update `PROGRESS.md`.
 * Set `verified` only after the check named in the entry has run in this session and you read its output. Prefer a check that does not share the method that produced the result (a second tool, a held-out sample, or `independent-review`). Never mark an entry from memory of an earlier run.
 * Models can report results they did not obtain and can agree too readily with a plan. When a number matters, recompute it from the raw input.
-* After two failures of the same kind, record the blocker in `PROGRESS.md` and stop.
+* After two failures of the same kind, record the blocker in `PROGRESS.md`, then run `second-opinion` or ask the user before trying again.
 
 ## End of session
 

@@ -15,10 +15,10 @@ Stop when two independent reliable sources agree.
 
 ## How
 
-Who looks up: any session with web tools, or the forked skill `fact-lookup` to keep page text out of the main context. Check its facts against the page. Return facts only: URL, version or date, a short quote, retrieval date, or "not found".
+Who looks up: any session with web tools, or the forked skill `fact-lookup` to keep page text out of the main context. It returns one line per fact: item, value, URL, retrieval date, label, or "not found". Before relying on a fact, open its URL and confirm the value.
 1. State the question and constraints: organism, data type, scale, platform.
 2. Search the keywords in the domain skill's where-to-look file; open the official or most-used current page; official documentation and release notes first. Fetch from the web; keep no local copies of documentation.
-3. Then recent independent benchmarks or reviews (PubMed, Crossref; label preprints) over the authors' own.
+3. Then recent independent benchmarks or reviews (PubMed, Europe PMC; label preprints) over the authors' own; confirm DOIs on Crossref.
 4. Read the page or paper, not the snippet. Check last release date, maintenance, license.
 5. If sources conflict, report both. Never invent a version or option; write "not verified".
 
@@ -37,6 +37,6 @@ Add one entry per lookup to the `analysis-log` (template: `references/log-entry.
 
 ## For domain skills
 
-A domain skill states no tool names or numbers. It ends with a "Find current information" block of three lines: the questions, the source types, the checks. Template: `references/domain-block.md`.
+A domain skill states no tool version, release number, or threshold. It ends with a "Find current information" block: the questions, the source types, the checks. Template: `references/domain-block.md`.
 
 Basis for benchmark reading: `references/sources.md`.

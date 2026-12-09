@@ -28,7 +28,7 @@ Check date, ancestry fit. Seeds: `references/where-to-look.md`.
 * Compare two ranking methods. A large drop at one step marks a bug or cutoff error.
 
 ## Failure modes
-Frequency cutoffs over-filter some groups; general HPO terms flatten ranks; versions differ within a family; homozygous may hide a deletion.
+Frequency cutoffs over-filter some groups; general HPO terms flatten ranks; versions differ within a family; a homozygous call may hide a hemizygous deletion.
 
 ## Record and report
 Log: question, date retrieved, sources, versions chosen, not verified, recheck date. Set reanalysis date and triggers at the first report (current guideline); rerun with new versions; list what was not examined.

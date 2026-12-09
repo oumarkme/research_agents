@@ -31,7 +31,7 @@ Open the approval letter and permits. Match approval number, protocol version, s
 * Sample size set by habit.
 * Pseudoreplication: animals, cages, or litters treated as independent.
 * Exclusions and deaths not counted.
-* Claiming the 3Rs or the guideline improved welfare: not verified.
+* Claiming that the 3Rs or the guideline improved welfare without evidence.
 
 ## Record and report
 Store approval number, protocol version, dates, amendments, permit IDs beside sample IDs, retrieval dates of rules, and the responsible person. Report these in Methods with the guideline checklist.

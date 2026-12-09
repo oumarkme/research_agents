@@ -4,7 +4,5 @@ Search these keywords; open the official or most-used current page. URLs change;
 
 - MAFFT, algorithm strategies
 - IQ-TREE, command reference
-- MAFFT
-- IQ-TREE
 - ModelFinder, model selection
 - UFBoot2, ultrafast bootstrap

@@ -36,4 +36,3 @@ An Anthropic page dated 2026-08-14 (updated 2026-09-01) says Claude models launc
 5. Funder and institution policies vary; check your own (example: `site-notes.md`).
 6. Syntax and vocabulary effect sizes come from GPT-4o and 2024 PubMed text. No peer-reviewed study separates Claude 4.x or 5, GPT-5, or Gemini 3. The zh-TW tells (`zh-tw.md`) are community observations with no measured frequencies.
 
-Full source notes and the underlying report: `reports/Humanizing AI text methods.md` in the plugin repository.

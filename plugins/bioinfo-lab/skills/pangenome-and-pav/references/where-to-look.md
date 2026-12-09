@@ -5,5 +5,5 @@ Search these keywords; open the official or most-used current page. URLs change;
 - Minigraph-Cactus, pangenome graph
 - PGGB, pangenome graph
 - vg, variation graph toolkit
-- HPP pangenome resources
+- crop or livestock pangenome, graph genotyping benchmark
 - Human Pangenome Reference Consortium

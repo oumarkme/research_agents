@@ -14,7 +14,7 @@ Every commit that changes the project changes the version; there is no exception
 * **New function: always minor +0.1.0**, patch reset to 0. A new feature, skill, script, option, or behavior.
 * **Major +1.0.0 only when the user asks for it in their own words.**
 * One fix or one function per commit when you can. If a commit must hold several, bump once per item in order (two new functions: +0.2.0) and list each in the changelog.
-* The only commit without a bump repairs the previous commit before it is pushed (a file left out, a typo in it): use `git commit --amend` and `--kind none`.
+* The only commit without a bump repairs the previous commit before it is pushed (a file left out, a typo in it): use `git commit --amend` and run `check_bump.py --kind none`.
 * Apply the bump yourself in the same commit as the edit, without asking. Keep one source of truth for the version (package file, `VERSION`, or plugin manifest) and match it in the README and changelog. Tag a release (`vx.x.x`) only when the user asks.
 * Before each commit, stage everything, then run `python ${CLAUDE_SKILL_DIR}/scripts/check_bump.py --kind fix|feature|major|none` in the repository (add `--file PATH` when it lists several version files). Fix every FAIL before committing.
 

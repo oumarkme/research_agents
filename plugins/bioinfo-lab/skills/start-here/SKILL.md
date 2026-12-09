@@ -5,7 +5,7 @@ description: 'Use when a user asks what this plugin can do, where to start, or w
 
 # Start here
 
-Skills look up current methods and verify results; Claude Code's built-in agents (`Explore`, `Plan`, `general-purpose`), the forked skills (`fact-lookup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion`, each run by one of this plugin's six agents) help with bulk work, planning, and review (`lab-team`).
+Skills look up current methods and verify results. For bulk work, planning, and review, use Claude Code's built-in agents (`Explore`, `Plan`, `general-purpose`) or the forked skills (`fact-lookup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion`, each run by one of this plugin's six agents); see `lab-team`.
 
 This plugin supports research in bioinformatics, genetics, genomics, and breeding on any organism: human, animal, plant, microbial, viral, fungal, and wild populations. Ask only if the organism, goal, or data would change the route (no data yet is fine). Infer the user's level from their words; no programming skill is required.
 
@@ -23,6 +23,5 @@ By need (full table in `references/skill-map.md`):
 
 Other routes: `translator`, `plotting`, `literature-review`, `analysis-log` (long work), `lab-team` (delegation), `claude-md-setup` (your CLAUDE.md files).
 
-Single-cell and nf-core: the optional separate bio-research plugin, if installed; otherwise use `sequencing-pipelines` and `current-methods-lookup` (`bio-research:single-cell-rna-qc`, `bio-research:scvi-tools`, `bio-research:nextflow-development`).
+Single-cell and nf-core: the optional separate bio-research plugin, if installed (`bio-research:single-cell-rna-qc`, `bio-research:scvi-tools`, `bio-research:nextflow-development`); otherwise use `sequencing-pipelines` and `current-methods-lookup`.
 
-For delegation guidance see `lab-team`.

@@ -1,6 +1,6 @@
 ---
 name: translator
-description: 'Use for translating academic text between American English and another language: manuscripts, abstracts, captions, letters.'
+description: 'Use for translating academic text, usually between American English and a language the user names: manuscripts, abstracts, captions. Not for English editing (writing).'
 ---
 
 # Translator (academic English ⇄ any language)
@@ -10,7 +10,7 @@ Goal: the target text carries exactly the source meaning and reads as if a speci
 ## Language pair
 
 * Target: the language the user names; ask if none. A non-English source with no stated target goes to American English.
-* Any other language: the user names it. Read `${CLAUDE_SKILL_DIR}/references/languages/<code>.md` if it exists (`zh-TW` ships as one example); if not, follow `_template.md` there, state your term and register choices in one line, and continue. Ask only if the choice changes the meaning.
+* Language file: read `${CLAUDE_SKILL_DIR}/references/languages/<code>.md` if it exists (`zh-TW` ships as one example); if not, follow `_template.md` there, state your term and register choices in one line, and continue. Ask only if the choice changes the meaning.
 * A pair with no English side: see the last line of `${CLAUDE_SKILL_DIR}/references/method.md`.
 
 ## Workflow (all steps mandatory)
@@ -18,7 +18,7 @@ Goal: the target text carries exactly the source meaning and reads as if a speci
 1. Identify direction, register (manuscript, abstract, email, README), audience, and field. If the source is ambiguous, ask or state the chosen reading in one line.
 2. List the terms, numbers, units, citations, abbreviations, and proper nouns, and fix one rendering for each. For a file, keep the fixed renderings in `glossary.tsv` beside the source (columns `source_term`, `target_term`, `note`; start from `${CLAUDE_SKILL_DIR}/templates/glossary.tsv`). Read it first if it exists. Record only decisions between renderings.
 3. Translate sentence by sentence, then restructure for the target language. For manuscripts, abstracts, and grants read `${CLAUDE_SKILL_DIR}/references/method.md`. Over about 1,500 words, translate section by section with the glossary and a one-line summary of the previous section, and check each before moving on.
-4. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_translation.py <source> <target>`. Fix every FAIL (DOI, URL, or number differs) and judge every WARN (citation, abbreviation, sentence count). Then do the manual back-check below.
+4. Run `python ${CLAUDE_SKILL_DIR}/scripts/check_translation.py <source> <target>`. Fix every FAIL (DOI, URL, or number differs) and judge every WARN (citation, abbreviation, sentence count). Then do the manual back-check below.
 5. For files, run the humanizer pass and the `writing` lint script (`python ${CLAUDE_SKILL_DIR}/../writing/scripts/lint_prose.py <file>`; add `--zh-tw` when the target is Taiwan Traditional Chinese). The lint script covers English and, with that flag, Taiwan Traditional Chinese; for another language, say it was not run. Translate code comments only when asked.
 
 ## Terms and back-check

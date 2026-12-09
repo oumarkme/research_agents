@@ -35,6 +35,6 @@ Check: retrieval date, policy version, fit to the task.
 Hallucinated functions or citations, sycophancy, plausible but wrong logic, silent filtering, toy-case-only code.
 
 ## Record and report
-`analysis-log`: tool and model, version or date, purpose, prompt, files touched, verification, checker, plus question, retrieval date, sources, not verified, recheck date. Commit AI code with its test. Disclosure: `humanizer/references/disclosure.md`.
+`analysis-log`: tool and model, version or date, purpose, prompt, files touched, verification, checker, plus question, retrieval date, sources, not verified, recheck date. Commit AI code with its test. Disclosure: `${CLAUDE_SKILL_DIR}/../humanizer/references/disclosure.md`.
 
 Seeds: `references/where-to-look.md`.

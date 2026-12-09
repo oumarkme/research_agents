@@ -10,7 +10,7 @@ Choose one assembly and one annotation for the question, reproducibly. A correct
 
 ## Decide
 1. Name species, accession, cultivar or breed, and the question. Ask if the population differs from the reference.
-2. Reuse an indexed project reference with a checksum (reuse an existing one if present).
+2. Reuse an existing indexed project reference if one is present, and record its checksum.
 3. List candidates from archives, portals, and the species consortium; prefer its release.
 4. Compare level, haplotype type, contiguity, completeness, consensus quality (QV), gaps, organelles, year. Prefer chromosome-scale, curated, and community-used.
 5. Match the annotation to the assembly version; use one annotation per comparison.
@@ -29,7 +29,7 @@ Follow `current-methods-lookup`. Ask: (1) which assemblies exist now and which t
 
 ## Failure modes
 * Accession version dropped.
-* Annotation from another patch.
+* Annotation from another assembly version.
 * RefSeq and Ensembl IDs mixed in one table.
 
 ## Record and report

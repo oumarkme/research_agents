@@ -10,7 +10,7 @@
 
 * Taiwan Traditional Chinese only, never Simplified characters or mainland vocabulary. Taiwan vocabulary: 預設, 品質, 網路, 影片, 軟體, 資料, 程式, 伺服器, 解析度.
 * Full-width punctuation (，。、；：？！「」『』), consistent spacing between Chinese and Latin text, and English conventions for numbers with units (5 kb, 37 °C).
-* Check with the `writing` lint script (OpenCC `s2twp`) before saving.
+* Check with the `writing` lint script and its `--zh-tw` flag (OpenCC `s2twp`) before saving.
 
 ## Restructuring
 

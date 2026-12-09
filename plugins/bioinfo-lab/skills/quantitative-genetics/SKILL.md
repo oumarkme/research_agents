@@ -7,7 +7,7 @@ description: 'Use when analyzing breeding data: heritability, BLUP, GBLUP, singl
 
 ## Capability
 
-Estimate genetic variance, breeding values, and gain from breeding data. Definitions and derivations: `references/methods.md`. See also `popgen-inbreeding-ne-germplasm`, `plant-field-trial-gwas`, `livestock-genotype-qc-imputation`, `genomic-prediction`.
+Estimate genetic variance, breeding values, and gain from breeding data. Seed citations for models and relationship matrices: `references/methods.md`. See also `popgen-inbreeding-ne-germplasm`, `plant-field-trial-gwas`, `livestock-genotype-qc-imputation`, `genomic-prediction`.
 
 ## Decide
 

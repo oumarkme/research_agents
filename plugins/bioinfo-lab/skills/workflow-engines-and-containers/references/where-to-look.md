@@ -9,6 +9,4 @@ Search these keywords; open the official or most-used current page. URLs change;
 - Snakemake CLI
 - Apptainer user docs
 - conda list, explicit lock
-- Nextflow
 - nf-core
-- Singularity

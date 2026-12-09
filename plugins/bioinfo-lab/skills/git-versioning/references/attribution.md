@@ -6,4 +6,4 @@ Claude Code appends a `Co-Authored-By` trailer to commits, a "Generated with" li
 { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
 ```
 
-On Claude Code v2.1.281 or later, `"attribution": false` hides all of it. Check the current key in the Claude Code settings reference if it differs.
+Newer Claude Code releases also accept `"attribution": false` to hide all of it; check the current key in the Claude Code settings reference.

@@ -10,7 +10,7 @@ Settle access permits and benefit-sharing terms before collecting, and carry pro
 
 ## Decide
 1. Origin: country, provider, collection date, collector, and whether the material is wild, held in a collection, or community-held.
-2. Which national access measure applies in the provider country, and which user measure applies in ours.
+2. Which national access measure applies in the provider country, and which compliance measure applies in the country where the material is used.
 3. Whether consent and agreed terms, or an exemption, exist for every sample group, and whether they cover sequencing, deposit, publication, export, and commercial use.
 4. Whether a standard transfer agreement governs the material (for example, a crop in an international treaty system).
 5. Whether sequence release is limited, and what the provider expects for digital sequence information (DSI).

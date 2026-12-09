@@ -36,4 +36,4 @@ Search: ICAR and ISAG pages, tool docs and release notes, benchmarks (PubMed), l
 ## Record and report
 Log: question, date, guideline and tool versions, panel, not verified, recheck date. Report chips, build, counts removed per step, parentage statuses, sex mismatches, accuracy bins. Ask before changing a pedigree.
 
-Seeds: `references/where-to-look.md`, `icar-cattle-2023.md`.
+Seeds: `references/where-to-look.md`, `references/icar-cattle-2023.md`.

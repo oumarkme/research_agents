@@ -1,12 +1,12 @@
 ---
 name: popgen-inbreeding-ne-germplasm
-description: 'Use when estimating structure, inbreeding, ROH, or Ne in crop, livestock, or genebank samples. Not for human ancestry (population-genetics).'
+description: 'Use when estimating structure, inbreeding, ROH, or Ne in crop, livestock, or genebank samples. Not for general PCA or admixture methods (population-genetics).'
 ---
 
 # Inbreeding, Ne, and germplasm diversity
 
 ## Capability
-Estimate structure, inbreeding, Ne, and diversity for a defined population, with intervals. A correct result uses unrelated, non-duplicate samples and agrees with pedigree or passport. PCA, ADMIXTURE, kinship, Fst: `population-genetics`.
+Estimate structure, inbreeding, Ne, and diversity for a defined population, with intervals. A correct result uses unrelated, non-duplicate samples and agrees with pedigree or passport. Methods for PCA, ADMIXTURE, kinship, and Fst: `population-genetics`; this skill adds the germplasm-specific steps.
 
 ## Decide
 1. State question and unit (breed, accession, cultivar); note mating system, ploidy, generation overlap.

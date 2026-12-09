@@ -15,7 +15,7 @@ Find the first real cause of a failure and fix it, not the symptom. Correct: evi
 4. Check inputs before code: integrity, checksum against source, index age, build and contig names (`genomics-pitfalls`).
 5. Check environment: disk and quota, writable paths, tool or image version against the last good run.
 6. Reproduce on the smallest failing input, same image and command; grow it until it fails.
-7. Rerun only when the cause is found and transient. After two same-kind failures, stop and report.
+7. Rerun only when the cause is found and transient. After two same-kind failures, stop and run `second-opinion` with the error, the log path, and what was tried before a third attempt.
 
 ## Find current information
 Follow `current-methods-lookup`. Questions:
@@ -38,7 +38,5 @@ Check: version matches ours; fix confirmed.
 
 ## Record and report
 `analysis-log`: question, date retrieved, sources, version, not verified, recheck date. Report failing step, exit status, first error line, evidence, fix, rerun result. Ask first if the fix needs root or deleting outside your directory; corrupt read-only raw data are reported, not repaired.
-
-If the same failure survives two fixes, run `second-opinion` with the error, the log path, and what was tried before a third attempt.
 
 Seeds: `references/where-to-look.md`.

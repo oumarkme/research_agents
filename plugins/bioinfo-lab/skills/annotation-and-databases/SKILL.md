@@ -11,7 +11,7 @@ Add consequence, HGVS, frequency, scores, and clinical evidence to normalized va
 ## Decide
 1. Normalize first: left-align, split multiallelics, check REF against the FASTA.
 2. One tool per project; never mix tools in one table.
-3. Transcript. Human: MANE (Select, plus Plus Clinical). Other species: the reference's annotation release. Use versioned IDs. One row per variant by a stated rule; keep the per-transcript table.
+3. Transcript. Human: MANE Select, plus MANE Plus Clinical where it exists. Other species: the reference's annotation release. Use versioned IDs. One row per variant by a stated rule; keep the per-transcript table.
 4. Frequency: version and subset in the column name. Human dominant filtering uses a filtering allele frequency, not raw AF; add local frequency as a second column. Other species: project cohort. "Absent" is not "rare": check filters and coverage.
 5. Scores: keep raw score, tool version, transcript. Thresholds come from `variant-interpretation`.
 6. Constraint is specific to a mechanism: loss-of-function constraint (pLI, or the observed/expected upper bound fraction (LOEUF)) bears on loss of function, missense constraint on missense variants. State the release.
@@ -37,4 +37,4 @@ Failure: check cache build and release against the FASTA.
 Transcript or release mismatch; versionless columns; wrong-build databases; unstated subsets.
 
 ## Record and report
-Log: question, date retrieved, sources, versions chosen, NOT verified, recheck date. Report tool, cache, transcript rule, releases, build.
+Log: question, date retrieved, sources, versions chosen, not verified, recheck date. Report tool, cache, transcript rule, releases, build.

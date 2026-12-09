@@ -23,7 +23,6 @@ The palette was built to stay distinguishable under the common forms of color vi
 * Do not use vermillion and bluish green as the only cue for two opposite meanings. Add a label, a shape, or a line style.
 
 * Template objects: `PALETTE` / `lab_fill` (fills), `PALETTE_LINE` / `lab_line` (lines and thin marks), `focus_colors()`, `scale_color_lab(line=True)`, `scale_fill_lab()`.
-* Gray: `#BDBDBD` fills, `#757575` lines. Use a field convention color (for example a disease or tissue color) only when one exists, and state it in the caption.
 
 ## When to use color
 

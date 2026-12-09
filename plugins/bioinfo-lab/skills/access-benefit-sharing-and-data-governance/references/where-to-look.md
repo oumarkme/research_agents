@@ -6,3 +6,4 @@ Search these keywords; open the official or most-used current page. URLs change;
 - Digital sequence information, multilateral mechanism
 - Plant treaty, Multilateral System
 - abs clearing house, national measures
+- CARE principles, Indigenous data governance

@@ -21,7 +21,7 @@ Use a public truth set (for example GIAB benchmark records; see `trusted-sources
 
 ## Prompt habits
 
-State build, coordinate system, tool versions, and expected output form. Ask for tests with the code. Ask it to list assumptions. Start a new session for review so it does not defend its own code (judgment).
+State build, coordinate system, tool versions, and expected output form. Ask for tests with the code. Ask it to list assumptions. Review with `code-check` (code) or `independent-review` (claims and numbers), so the reviewer does not defend its own output.
 
 ## Log entry
 

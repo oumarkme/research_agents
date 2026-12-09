@@ -13,7 +13,7 @@ Run analyses as pinned, restartable, auditable workflows. Correct: a second run 
 2. Engine: the one the host supports.
 3. Software source, in order: an existing shared image, a project-built container, a locked environment.
 4. Pin every layer (image digest, lock file, reference checksum). Never a floating tag.
-5. The scheduler is unknown. Ask for executor, queue, walltime, and memory rules.
+5. If the scheduler is unknown, ask for executor, queue, walltime, and memory rules.
 6. Total cores within the host limit. Work directory in scratch; results to the project.
 7. Retry only resource-related failures, with a bounded count and a memory cap below the host limit.
 

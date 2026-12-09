@@ -21,6 +21,3 @@ Log: annotation tool and cache release, transcript set release, frequency resour
 * Access terms are set by the data owner; cohort-level data stays where the data owner's terms allow.
 * Use local frequency as an extra column. Do not replace the public resource silently: sample size and ascertainment differ.
 * A large gap between a population-matched public subset and the local frequency: check build, allele orientation, and array ascertainment first.
-
-## Where
-Set thread counts explicitly.

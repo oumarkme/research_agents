@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: 'Independent, read-only check of analysis claims, numbers, citations, code, or a blind variant classification, in a fresh context. Used by the independent-review skill.'
+description: 'Independent, read-only check of analysis claims, numbers, citations, or a blind variant classification, in a fresh context. Used by the independent-review skill.'
 model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, WebFetch, Skill

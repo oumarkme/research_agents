@@ -34,6 +34,6 @@ Failure: flag or drop; do not date.
 * SNP cluster called an outbreak without epidemiology.
 
 ## Record and report
-Analysis-log: question, date, sources, versions, not verified, recheck date. Report per STROME-ID, plus versions, cutoffs, accessions, unchecked items.
+Analysis-log: question, date, sources, versions, not verified, recheck date. Report per the current reporting standard (for example STROME-ID), plus versions, cutoffs, accessions, unchecked items.
 
 See `references/where-to-look.md`.

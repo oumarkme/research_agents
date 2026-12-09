@@ -42,7 +42,7 @@ Split by file or by question; never let two agents edit the same file. For multi
 
 * The promised files exist and are not empty.
 * One key number recomputes from the raw input.
-* Each cited PMID or DOI is labeled fetched; treat `snippet` and `blocked` as unverified.
+* Each cited PMID or DOI is labeled `verified`; treat `snippet` and `blocked` as unverified.
 * On a partial return, extend the task or re-brief; after the same failure twice, do it in the main session.
 
 Example sequences by workflow: `${CLAUDE_SKILL_DIR}/references/playbooks.md`. Sources: `${CLAUDE_SKILL_DIR}/references/competency-map.md`, `${CLAUDE_SKILL_DIR}/references/design-basis.md`.

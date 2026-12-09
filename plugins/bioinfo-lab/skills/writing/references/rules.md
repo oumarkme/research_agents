@@ -11,7 +11,7 @@
 ## 2. Unambiguous
 
 * One term per concept, used identically throughout (do not vary *accession*, *line*, *genotype*, *sample* for the same thing). Define each term once; use established field terminology; do not coin terms.
-* Abbreviations: few. Spell out at first use with the abbreviation in parentheses, in the abstract and again in the main text; standard units and universal abbreviations (DNA, RNA, SD, SEM) need no definition. None in titles; avoid in abstracts. Use an abbreviation only if the term recurs at least three times.
+* Abbreviations: few. None in titles; avoid them in abstracts and define any you keep there. Spell out at first use with the abbreviation in parentheses, and again in the main text; standard units and universal abbreviations (DNA, RNA, SD, SEM) need no definition. Use an abbreviation only if the term recurs at least three times.
 * Pronouns and demonstratives need a clear referent: never start a sentence with a bare *This*, *It*, *They*, *Such*; write *This difference* / *This method*.
 * Avoid vague quantity and comparison: replace *a lot*, *several*, *many*, *high*, *improved*, *better*, *similar* with a number, a unit, and a comparator ("higher than the control by 12%, 95% CI 8–16%").
 * Avoid *respectively* chains, stacked noun strings (more than three nouns), and long nested parentheses. State direction and comparator in every comparison.
@@ -41,5 +41,5 @@
 
 ## 5. Field vocabulary
 
-Use the exact terms, spellings, and abbreviations that recent papers in the sub-field use; repeat a technical term instead of paraphrasing it; prefer official nomenclature (HGNC, HGVS, GO, SO, SI units); copy a form the target journal or lab already uses. Before step 2 of the workflow, read `${CLAUDE_SKILL_DIR}/references/field-vocabulary.md` for the checklist and typical wording.
+Use the exact terms, spellings, and abbreviations that recent papers in the sub-field use; repeat a technical term instead of paraphrasing it; prefer official nomenclature (HGNC, HGVS, GO, SO, SI units); copy a form the target journal or lab already uses. During step 2 of the workflow, read `${CLAUDE_SKILL_DIR}/references/field-vocabulary.md` for the checklist and typical wording.
 
