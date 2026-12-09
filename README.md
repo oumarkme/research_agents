@@ -2,11 +2,11 @@
 
 Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.12.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.13.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
-It adds six agents, each behind one forked skill, and no servers, hooks, or settings. It never reads your `CLAUDE.md`.
+It adds six agents, each behind one forked skill, and one hook that enforces the version and commit rules; no servers or settings. It never reads your `CLAUDE.md`.
 
 ## Install
 
@@ -90,7 +90,7 @@ Skills supply the know-how; agents set the model, effort, and tools. Most work s
 
 ### Clean git history
 
-`git-versioning` keeps the version as `vx.x.x` (+0.0.1 for a fix, +0.1.0 for a new function, +1.0.0 only when you ask), gives each project an MIT `LICENSE` and a README written for strangers, and keeps Claude out of commits, pull requests, and tracked files. Claude Code adds attribution by default, so also set this in your own `settings.json`:
+`git-versioning` keeps the version as `vx.x.x`: every fix +0.0.1, every new function +0.1.0, +1.0.0 only when you ask. Before each commit its `check_bump.py` compares the staged version with the last commit and the README and changelog. Claude commits finished, checked work on its own without asking and never pushes unless you say so. The plugin's `git_guard` hook enforces this: it blocks a commit without a one-step bump, with the new version missing from the README or changelog, or with Claude attribution, and every `git push`, `gh pr create`, and major bump waits for your approval. Repositories without a version file are not touched. It also gives each project an MIT `LICENSE` and a README written for strangers, and keeps Claude out of commits, pull requests, and tracked files. Claude Code adds attribution by default, so also set this in your own `settings.json`:
 
 ```json
 { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
@@ -104,14 +104,14 @@ Write and debug with Sonnet as the main model (`/model sonnet`, effort medium). 
 
 1. As few restrictions as possible; the model does what it is good at.
 2. No handling of environment, safety, resource limits, privacy, data governance, or reply language. You set those in your own `CLAUDE.md`.
-3. No hooks, `userConfig`, plugin `settings.json`, permission rules, or site-specific values.
+3. One hook only, the git guard that enforces `git-versioning`. No other hooks, no `userConfig`, plugin `settings.json`, permission rules, or site-specific values.
 4. One setup skill, `claude-md-setup`.
 5. You own your data decisions.
 
 ## Limits
 
 * Skills are guidance, not validated pipelines. No skill has been tested end to end on real data, and the eval suite in `evals/` has not been run.
-* Instructions are advice, not enforcement. A rule that must never be skipped belongs in a hook or permission rule in your own settings.
+* Instructions are advice, not enforcement, except the version and commit rules, which the git guard hook enforces in Claude Code and Cowork (the web app's chat ignores hooks). Any other rule that must never be skipped belongs in a hook or permission rule in your own settings.
 * Claude Code lists skill descriptions within 1% of the context window and drops the least-used ones first (names stay). With 91 skills, raise `skillListingBudgetFraction` (for example 0.02) in your settings; `/doctor` shows the cost.
 * Policy items taken from secondary sources (ICMJE and Springer Nature AI rules, data-protection and access-and-benefit-sharing law) must be checked against the official text.
 * Some sites block scripts (OMIM, UK Biobank, TAIR); use a browser.

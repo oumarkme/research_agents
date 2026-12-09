@@ -1,0 +1,18 @@
+{
+  "description": "git-versioning guard: blocks a git commit without a one-step version bump or with Claude attribution, and asks before git push or gh pr create.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"${CLAUDE_PLUGIN_ROOT}/hooks/git_guard.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking git versioning rules"
+          }
+        ]
+      }
+    ]
+  }
+}

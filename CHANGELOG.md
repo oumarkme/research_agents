@@ -2,6 +2,13 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.13.0 (2026-12-09)
+
+* `git-versioning` makes the version rule strict: every fix +0.0.1, every new function +0.1.0, major only when the user asks, and no commit without a bump except a repair of the previous unpushed commit.
+* Added `check_bump.py`, which compares the staged version with HEAD for `fix`, `feature`, `major`, or `none` and checks that the README and changelog name it. It finds `VERSION`, `pyproject.toml`, `package.json`, `Cargo.toml`, `DESCRIPTION`, or a plugin manifest.
+* Claude now commits finished, checked work without asking and never pushes, opens pull requests, or pushes tags unless the user says so.
+* Added the plugin's first hook, `git_guard` (PreToolUse on Bash). It blocks a `git commit` whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message names Claude, and asks before a major bump, `git push`, or `gh pr create`. Repositories without a version file are left alone. The design principles now allow this one hook.
+
 ## 2.12.0 (2026-12-09)
 
 * Added the `code-check` skill and its `code-reviewer` agent (opus, high, read-only). The main session can run it on its own after a non-trivial code change, so a Sonnet main session gets an Opus review without switching models.
