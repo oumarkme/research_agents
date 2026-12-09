@@ -1,6 +1,6 @@
 ---
 name: sample-and-assay-planning
-description: 'Use when planning sampling, extraction QC, assay choice, replicates, controls, batch layout, or sample tracking.'
+description: 'Use when planning sampling, extraction QC, assay choice, replicates, controls, batch layout, or sample tracking. Not for analysis design (study-design).'
 ---
 
 # Sample and assay planning

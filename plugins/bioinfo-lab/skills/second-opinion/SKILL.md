@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: 'Use when stuck: same error after two fixes, a fix that keeps breaking things, or a design you cannot settle. A stronger model diagnoses.'
+description: 'Use when stuck: same error after two fixes, a fix that keeps breaking things, or a design you cannot settle. Not for finished changes (code-check).'
 context: fork
 agent: bioinfo-lab:consultant
 background: false

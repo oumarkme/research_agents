@@ -12,7 +12,7 @@ Check these against the current Claude Code memory documentation if behavior dif
 
 * All discovered files are concatenated, not overridden. Files closer to the working directory are read last.
 * The file is delivered as context in a user message. It guides the model; it does not enforce anything.
-* Aim for under 200 lines per file. Longer files cost context and lower adherence.
+* Aim for the line limit in the current memory documentation (under 200 lines per file when this was written). Longer files cost context and lower adherence.
 * `@path` imports (nesting limit: see the current memory documentation) organize content; the imported text still loads.
 * `.claude/rules/*.md` (or `~/.claude/rules/`) with `paths` frontmatter load only when matching files are read.
 * `/memory` lists what loaded; `/init` suggests improvements to an existing file.

@@ -1,6 +1,6 @@
 ---
 name: pangenome-and-pav
-description: 'Use when building or using a eukaryotic pangenome, calling presence/absence variation, or genotyping SVs across accessions.'
+description: 'Use when building a eukaryotic pangenome, calling presence/absence variation, or genotyping SVs across accessions. Not for bacteria (pangenome-analysis-prokaryote).'
 ---
 
 # Pangenome and PAV (eukaryotes)

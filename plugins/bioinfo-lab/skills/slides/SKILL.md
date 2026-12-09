@@ -1,6 +1,6 @@
 ---
 name: slides
-description: 'Use when the user asks for a slide deck, presentation, or talk: builds it from the newest oumarkme/slide_template.'
+description: 'Use when the user asks for a slide deck, presentation, or talk: builds it from the newest oumarkme/slide_template. Not for editing other Office files (office-files).'
 ---
 
 # Slides

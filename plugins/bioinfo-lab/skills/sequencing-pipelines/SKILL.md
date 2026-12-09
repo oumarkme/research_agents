@@ -37,4 +37,4 @@ Sample swap; build mix; tuning on the truth set; unpinned versions; recall quote
 Log: question, date retrieved, sources, versions, NOT verified, recheck date. Report tools, command, references, per-stratum metrics, untested items.
 
 ## Long jobs
-Hand long or heavy runs to `long-analysis-job` (the `pipeline-runner` agent). Inside that run: run in the background with a project log; record command, PID or job ID. Start `Monitor` on progress and failure words (`error`, `Traceback`, `killed`, `OOM`, `exit`); send one to three lines on news, none otherwise. At the end report outcome, exit status, outputs, first real error. Done means expected outputs exist.
+Hand long or heavy runs to `long-analysis-job` (the `pipeline-runner` agent). Inside that run: run in the background with a project log; record command, PID or job ID; watch the log for failure words (`error`, `Traceback`, `killed`, `OOM`, `exit`). At the end report outcome, exit status, outputs, first real error. Done means expected outputs exist.

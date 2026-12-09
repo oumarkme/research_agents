@@ -1,6 +1,6 @@
 ---
 name: git-versioning
-description: 'Use when committing, versioning, or writing changelogs or pull requests: fix +0.0.1, feature +0.1.0, commit unasked, never push unasked.'
+description: 'Use when committing, versioning, or writing changelogs or pull requests: fix +0.0.1, feature +0.1.0, never push unasked. Not for code style (coding-style).'
 ---
 
 # Git versioning and clean commits
@@ -13,7 +13,7 @@ Every commit that changes the project changes the version; there is no exception
 * **Fix: always patch +0.0.1.** A bug fix, a wrong result or doc corrected, a test or CI repair, or any other change that adds no new function.
 * **New function: always minor +0.1.0**, patch reset to 0. A new feature, skill, script, option, or behavior.
 * **Major +1.0.0 only when the user asks for it in their own words.**
-* One fix or one function per commit when you can. If a commit must hold several, bump once per item in order (two new functions: +0.2.0) and list each in the changelog.
+* One fix or one function per commit. If work holds several, split it into one commit per item, each with its own one-step bump and changelog line.
 * The only commit without a bump repairs the previous commit before it is pushed (a file left out, a typo in it): use `git commit --amend` and run `check_bump.py --kind none`.
 * Apply the bump yourself in the same commit as the edit, without asking. Keep one source of truth for the version (package file, `VERSION`, or plugin manifest) and match it in the README and changelog. Tag a release (`vx.x.x`) only when the user asks.
 * Before each commit, stage everything, then run `python ${CLAUDE_SKILL_DIR}/scripts/check_bump.py --kind fix|feature|major|none` in the repository (add `--file PATH` when it lists several version files). Fix every FAIL before committing.
@@ -39,6 +39,6 @@ Nothing that reaches GitHub names Claude, Anthropic, or AI assistance. The commi
 
 ## Enforced by the plugin hook
 
-The plugin's `git_guard` hook checks every `git commit` and `git push` Claude runs, even when this skill is not loaded. It blocks a commit whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message names Claude. A major bump, `git push`, and `gh pr create` ask the user. Repositories without a version file are left alone. When it blocks, fix the cause; never work around it (for example with `--no-verify`, another shell, or editing history).
+The plugin's `git_guard` hook checks every `git commit` and `git push` Claude runs, even when this skill is not loaded. It blocks a commit whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message carries Claude attribution (a Co-Authored-By trailer or a "Generated with Claude" line). A major bump, `git push`, and `gh pr create` ask the user. Repositories without a version file are left alone. When it blocks, fix the cause; never work around it (for example with `--no-verify`, another shell, or editing history).
 
 Claude Code adds attribution to commits and pull requests by default; tell the user once how to turn it off: `references/attribution.md`.

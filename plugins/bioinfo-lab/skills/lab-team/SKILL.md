@@ -1,6 +1,6 @@
 ---
 name: lab-team
-description: 'Use before delegating to a subagent or planning multi-step work: which agent or forked skill fits, how to brief it and check its return.'
+description: 'Use before delegating to a subagent or planning multi-step work: which agent or forked skill fits and how to brief it. Not for the review itself (independent-review).'
 ---
 
 # Delegation

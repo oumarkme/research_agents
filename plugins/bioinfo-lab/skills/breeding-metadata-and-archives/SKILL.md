@@ -9,7 +9,7 @@ description: 'Use when describing or depositing breeding and agricultural data (
 Describe breeding data for reuse by a stranger and deposit it where it stays findable. A correct result has IDs that join across tables, ontology-coded variables, a named build, and a set license and embargo. Layout and DMPs: `data-stewardship`.
 
 ## Decide
-1. Classify each data type (phenotypes, animal samples, reads, assemblies, variants, microbiome). Each has one community standard and one archive.
+1. Classify each data type (phenotypes, animal samples, reads, assemblies, variants, microbiome). Each has its community standard and its archive.
 2. Plant phenotypes: use the community minimum-information standard (MIAPPE); name variables with crop or plant ontology terms, with method, scale, and unit.
 3. System-to-system exchange: use BrAPI where both sides support it.
 4. Farm animals: use FAANG metadata rules; parentage SNP exchange follows ICAR.

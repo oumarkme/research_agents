@@ -9,7 +9,7 @@ description: 'Use when testing expression, methylation, or count data, sizing re
 Test omics differences with batch modeled. Correct: effect separable from batch, independent replicates, a sound p-value histogram, effect sizes with intervals.
 
 ## Decide
-1. Tabulate every batch variable against condition. Fully confounded: stop, no analysis separates them; ask for a design fix (`study-design`).
+1. Tabulate every batch variable against condition. Fully confounded: stop, no analysis separates them; ask for a design fix (`sample-and-assay-planning`).
 2. The replicate is the biological sample; cells from one donor are pseudoreplicates.
 3. Size replicates from empirical studies and pilot simulation.
 4. Look first: ordination by batch, condition, quality; check sample swaps.

@@ -1,6 +1,6 @@
 ---
 name: run-qc-and-demultiplexing
-description: 'Use when a new Illumina or ONT run needs demultiplexing, run QC, and a pass or re-run call.'
+description: 'Use when a new Illumina or ONT run needs demultiplexing, run QC, and a pass or re-run call. Not for sample swaps (sample-identity-and-contamination).'
 ---
 
 # Run QC and demultiplexing

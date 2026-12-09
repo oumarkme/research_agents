@@ -1,6 +1,6 @@
 ---
 name: start-here
-description: 'Use when a user asks what this plugin can do, where to start, or which skill to use, or when the request is vague.'
+description: 'Use when a user asks what this plugin can do, where to start, or which skill to use, or when the request is vague. Not for delegation (lab-team).'
 ---
 
 # Start here

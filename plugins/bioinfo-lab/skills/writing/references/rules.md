@@ -41,5 +41,5 @@
 
 ## 5. Field vocabulary
 
-Use the exact terms, spellings, and abbreviations that recent papers in the sub-field use; repeat a technical term instead of paraphrasing it; prefer official nomenclature (HGNC, HGVS, GO, SO, SI units); copy a form the target journal or lab already uses. During step 2 of the workflow, read `${CLAUDE_SKILL_DIR}/references/field-vocabulary.md` for the checklist and typical wording.
+See `${CLAUDE_SKILL_DIR}/references/field-vocabulary.md` (read it during step 2 of the workflow).
 

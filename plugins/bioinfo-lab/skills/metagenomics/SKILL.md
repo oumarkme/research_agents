@@ -1,6 +1,6 @@
 ---
 name: metagenomics
-description: 'Use when analyzing shotgun microbiome data: host removal, profiling, binning, contamination, compositional stats. Not for isolates.'
+description: 'Use when analyzing shotgun microbiome data: host removal, profiling, binning, contamination, compositional stats. Not for amplicons (amplicon-metabarcoding-analysis).'
 ---
 
 # Metagenomics

@@ -1,6 +1,6 @@
 ---
 name: pathogen-genomic-epidemiology
-description: 'Use when turning pathogen sequences into consensus genomes, lineages, time trees, and outbreak reports.'
+description: 'Use when turning pathogen sequences into consensus genomes, lineages, time trees, and outbreak reports. Not for AMR (amr-genotype-phenotype).'
 ---
 
 # Pathogen genomic epidemiology

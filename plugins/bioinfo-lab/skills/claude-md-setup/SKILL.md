@@ -1,6 +1,6 @@
 ---
 name: claude-md-setup
-description: 'Use when the user asks to set up, audit, or fix their CLAUDE.md files at global, project, or local scope. User-invoked only.'
+description: 'Use when the user asks to set up, audit, or fix their CLAUDE.md files at global, project, or local scope. Not for README files (project-readme).'
 disable-model-invocation: true
 ---
 

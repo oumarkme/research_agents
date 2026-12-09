@@ -19,5 +19,5 @@ Read the row for the language you touch. The Google guides are at https://google
 Notes
 
 * Cross-language rules (coordinates, builds, sample order) are in `genomics-pitfalls`; do not restate them in code comments.
-* Performance-critical or memory-critical code goes to C++ or Rust; write the same behavior test in Python or R against both, and compare outputs on a small input before benchmarking.
+* When profiling shows Python or R is too slow or too large in memory, move that code to C++ or Rust; write the same behavior test in Python or R against both, and compare outputs on a small input before benchmarking.
 * A language may be unavailable in the project environment. Check with `which` or `cargo --version` before writing code that needs it, and say so if you install anything.

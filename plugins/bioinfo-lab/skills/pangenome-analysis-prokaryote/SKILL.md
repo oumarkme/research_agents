@@ -1,6 +1,6 @@
 ---
 name: pangenome-analysis-prokaryote
-description: 'Use when comparing gene content across many bacterial or archaeal genomes: core, accessory, recombination.'
+description: 'Use when comparing gene content across many bacterial or archaeal genomes: core, accessory, recombination. Not for eukaryotes (pangenome-and-pav).'
 ---
 
 # Prokaryote pangenome analysis

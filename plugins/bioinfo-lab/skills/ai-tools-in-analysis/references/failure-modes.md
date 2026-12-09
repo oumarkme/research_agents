@@ -1,6 +1,6 @@
 # Failure modes and tests
 
-Named by Sharpton 2026: hallucination (confident content with no basis), sycophancy (agreeing with the user), overconfidence, plausible but wrong reasoning, and syntactically correct code with wrong logic. The genomics items are judgment from practice, not cited; each has a test.
+Common failure modes of language models: hallucination (confident content with no basis), sycophancy (agreeing with the user), overconfidence, plausible but wrong reasoning, and syntactically correct code with wrong logic. This list and the genomics items are judgment from practice, not cited; each has a test.
 
 | Failure | Test |
 |---|---|

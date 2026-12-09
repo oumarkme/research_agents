@@ -11,7 +11,7 @@
 | Tool, definition, and guideline versions logged | Alleles and phenotypes are revised |
 
 ## HLA validation set (lab-owned)
-* Samples with clinical typing (SBT or NGS) covering the reported alleles.
+* Samples with clinical or orthogonal typing (SBT, NGS, long-range PCR, copy-number assay) covering the reported alleles.
 * Concordance per locus at two fields with sample count; list no-calls separately.
 * Re-run on every change of tool, nomenclature release, reference, or capture kit.
 

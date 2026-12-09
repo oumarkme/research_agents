@@ -33,7 +33,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 | Project lead | "Plan aims; check my manuscript claims" | `research-planning`; `writing`; `independent-review` |
 | Data manager or curator | "Document this dataset for sharing" | `data-stewardship` |
 | Anyone with a consent, permit, or privacy question | "Can I share these data or samples?" | `research-ethics`, `access-benefit-sharing-and-data-governance` (stop and ask the data owner) |
-| Anyone needing one fact or reference | "Is this PMID real?" | `trusted-sources`, `current-methods-lookup` |
+| Anyone needing one fact or reference | "Is this PMID real?" | `trusted-sources`, `fact-lookup` |
 | Anyone needing a translation | "Translate this abstract" (target language as the user states it) | `translator` |
 | Anyone needing slides, a talk, or a figure | "Make a 10-minute talk" (PowerPoint by default, HTML on request) | `slides`, `plotting` |
 | Anyone needing a Word, Excel, or PowerPoint file | "Put this table in an Excel file" | `office-files`, `slides` for decks |

@@ -1,6 +1,6 @@
 ---
 name: current-methods-lookup
-description: 'Use when a decision depends on version-sensitive facts: tool choice, options, thresholds, database releases, guidelines.'
+description: 'Use when a decision depends on version-sensitive facts: tool choice, options, thresholds, releases, guidelines. Not for one fact (fact-lookup).'
 ---
 
 # Current methods lookup

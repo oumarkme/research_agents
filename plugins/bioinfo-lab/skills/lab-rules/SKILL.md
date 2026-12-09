@@ -1,6 +1,6 @@
 ---
 name: lab-rules
-description: 'Use at the start of any research task: shared evidence rules (look up version-sensitive facts, verify citations, recompute numbers).'
+description: 'Use at the start of any research task: shared evidence rules (look up facts, verify citations, recompute numbers). Not for source tiers (trusted-sources).'
 ---
 
 # Lab rules

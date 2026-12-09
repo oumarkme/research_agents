@@ -1,6 +1,6 @@
 # Log entry
 
-Paste into `PROGRESS.md` of the project `analysis-log`.
+Paste into a `## Lookups` section of the project's `PROGRESS.md` (`analysis-log`); move old entries to `LOOKUPS.md` when the page fills.
 
 ```
 ## Lookup: <short question>

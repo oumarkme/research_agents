@@ -1,6 +1,6 @@
 ---
 name: genome-assembly-and-curation
-description: 'Use when assembling a eukaryotic genome from long reads and Hi-C: haplotypes, scaffolding, contamination, QC, curation.'
+description: 'Use when assembling a eukaryotic genome from long reads and Hi-C: haplotypes, scaffolding, QC, curation. Not for bacteria (bacterial-genome-assembly-annotation).'
 ---
 
 # Genome assembly and curation

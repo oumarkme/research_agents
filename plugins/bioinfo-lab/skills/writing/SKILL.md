@@ -1,6 +1,6 @@
 ---
 name: writing
-description: 'Use whenever you draft or edit prose in a file (paper, methods, caption, report, grant): American academic English. Not for audits (humanizer).'
+description: 'Use whenever you draft or edit prose (paper, methods, caption, report, grant, README, commit message): American academic English. Not for audits (humanizer).'
 ---
 
 # Writing (academic English)
@@ -11,8 +11,8 @@ Goal: a reader outside the sub-field, including a non-native reader, reads each 
 
 1. Write the main message in one sentence: what was done or found, and why it matters. Every paragraph serves it.
 2. Draft with the quick rules below. For a manuscript, abstract, grant, report, or text over about 150 words, first read `${CLAUDE_SKILL_DIR}/references/rules.md` and `references/field-vocabulary.md`.
-3. Humanizer pass: load the `humanizer` skill and follow it (tells audit, preservation diff, Unicode check). Never skip it, even for a README or caption. For chat text, apply `humanizer/references/tells.md` without the scripts.
-4. Run `python ${CLAUDE_SKILL_DIR}/scripts/prose_check.py ORIGINAL EDITED` (one command for lint, preserve_diff, and unicode_check), or `python ${CLAUDE_SKILL_DIR}/scripts/lint_prose.py <file>` alone for a new file. Fix each real problem (flags are heuristics). Repeat steps 3 and 4 until clean or every remaining flag is justified. If a model wrote or rewrote sentences, tell the author, who may need to declare it (`humanizer/references/disclosure.md`).
+3. Humanizer pass: load the `humanizer` skill and follow it (tells audit, preservation diff, Unicode check). Never skip it, even for a README or caption. For chat text, apply `${CLAUDE_SKILL_DIR}/../humanizer/references/tells.md` without the scripts.
+4. Run `python ${CLAUDE_SKILL_DIR}/scripts/prose_check.py ORIGINAL EDITED` (one command for lint, preserve_diff, and unicode_check), or `python ${CLAUDE_SKILL_DIR}/scripts/lint_prose.py <file>` alone for a new file. Fix each real problem (flags are heuristics). Repeat steps 3 and 4 until clean or every remaining flag is justified. If a model wrote or rewrote sentences, tell the author, who may need to declare it (`${CLAUDE_SKILL_DIR}/../humanizer/references/disclosure.md`).
 5. Re-read as a hostile reader: any sentence with two readings, any claim without a number, citation, or stated basis, anything that sounds like a chatbot.
 6. Evidence: cite recent, primary, reputable sources in APA 7, verified by PMID or DOI (`trusted-sources`). Never invent a reference; AI text is not a source. If evidence is missing, say so in the text or ask.
 
@@ -34,4 +34,4 @@ Final check: main message stated · numbers have units and comparators · abbrev
 
 Sources for these rules: `references/sources.md`.
 
-Every claim needs a number, a citation, or a stated basis; verify each PMID or DOI through `trusted-sources` and never invent a reference. Edit existing documents in their own voice and change only what breaks a rule. Report which claims still lack evidence.
+Every claim needs a number, a citation, or a stated basis; verify each PMID or DOI through `trusted-sources`. Report which claims still lack evidence.

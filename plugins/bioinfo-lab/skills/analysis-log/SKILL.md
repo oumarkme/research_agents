@@ -1,6 +1,6 @@
 ---
 name: analysis-log
-description: 'Use when work spans several steps or sessions: progress file, claims ledger, provenance for every reported number. Not for one-step tasks.'
+description: 'Use when work spans several steps or sessions: progress file, claims ledger, provenance for every reported number. Not for paper packages (open-science-reproducible-paper).'
 ---
 
 # Analysis log

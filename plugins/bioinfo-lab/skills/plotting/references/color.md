@@ -30,7 +30,7 @@ The palette was built to stay distinguishable under the common forms of color vi
 * The focus group is blue (`focus_colors()`) and the other groups are gray.
 * Color encodes a group, an ordered value, or a field convention (for example a disease or tissue color). A convention outside the palette is allowed and is stated in the caption.
 * A group keeps its color in every figure and slide of the project.
-* Black type, with direct labels in addition to color. No transparency on overlapping colored groups.
+* Black type, with direct labels in addition to color. Avoid transparency on overlapping colored groups (exceptions: `design.md`, "Overlap").
 * Four colored groups at once is typical. Seven is the limit and needs direct labels or texture. With more groups, split the figure.
 
 ## Continuous data (Crameri et al., 2020)

@@ -1,6 +1,6 @@
 ---
 name: fact-lookup
-description: 'Use to fetch version-sensitive facts (latest release, flags, database or guideline version) from official pages in a separate context. Facts only.'
+description: 'Use to fetch version-sensitive facts (latest release, flags, database or guideline version) in a separate context. Not for choosing (current-methods-lookup).'
 context: fork
 agent: bioinfo-lab:fact-checker
 background: false

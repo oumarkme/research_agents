@@ -1,6 +1,6 @@
 ---
 name: proteomics-metabolomics-integration
-description: 'Use when adding proteomics or metabolomics to genomic data: pQTL, colocalization, ID mapping, missing values.'
+description: 'Use when adding proteomics or metabolomics to genomic data: pQTL, colocalization, ID mapping, missing values. Not for GWAS (association-studies).'
 ---
 
 # Proteomics and metabolomics with genomics

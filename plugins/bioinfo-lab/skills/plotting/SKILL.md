@@ -1,6 +1,6 @@
 ---
 name: plotting
-description: 'Use for any figure, plot, chart, or heatmap: journal single-column spec, colorblind palette, legibility check. Not for slides.'
+description: 'Use for any figure, plot, chart, or heatmap: journal single-column spec, colorblind palette, legibility check. Not for slide decks (slides).'
 ---
 
 # Plotting

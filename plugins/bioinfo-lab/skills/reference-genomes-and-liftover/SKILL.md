@@ -1,6 +1,6 @@
 ---
 name: reference-genomes-and-liftover
-description: 'Use when choosing a build or contig naming, or converting coordinates and VCFs between builds.'
+description: 'Use when choosing a build or contig naming, or converting coordinates and VCFs between builds. Not for build bug checks (genomics-pitfalls).'
 ---
 
 # Reference genomes and liftover

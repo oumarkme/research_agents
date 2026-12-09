@@ -2,6 +2,11 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.13.4 (2026-12-09)
+
+* Every skill description now ends with "Not for ... (skill)" naming the right neighbor skill, as the contributing rules require.
+* Fixed the remaining contradictions and errors from a second full review: `git-versioning` asked for a +0.2.0 bump the hook rejects (now one commit per item); README rows for `claude-md-setup`, `slides`, the `reviewer` tools, the hook, and the version files; wrong skill pointers in `polyploid-genotyping-dosage`, `omics-statistics-and-batch`, and the skill map; one label vocabulary in `writing` sources; exit-code handling in `update`; AI disclosure in `research-ethics`; progress messages a forked run cannot send in `sequencing-pipelines`; and an unverifiable citation removed from `ai-tools-in-analysis`.
+
 ## 2.13.3 (2026-12-09)
 
 * Fixed findings from a full read of all 91 skills: one source-label vocabulary (`verified`, `snippet`, `blocked`) across lookup skills; pointers to `independent-review`, `second-opinion`, `long-analysis-job`, and the ethics and data-governance skills where a step needs them; broken reference paths; duplicated sections and seed lines; stale text about hooks and `CLAUDE.md` in the READMEs and design notes; and hard-coded versions and limits that should be looked up.
@@ -12,14 +17,14 @@ Versions follow `major.minor.patch`. For versions before 2.10.0, see the git his
 
 ## 2.13.1 (2026-12-09)
 
-* Shortened every skill description to about 110 characters (19,014 to 13,342 characters in total), so the skill listing no longer drops the descriptions of the last third of the skills.
+* Shortened every skill description to about 145 characters on average (19,014 to 13,342 characters in total), so the skill listing no longer drops the descriptions of the last third of the skills.
 
 ## 2.13.0 (2026-12-09)
 
 * `git-versioning` makes the version rule strict: every fix +0.0.1, every new function +0.1.0, major only when the user asks, and no commit without a bump except a repair of the previous unpushed commit.
 * Added `check_bump.py`, which compares the staged version with HEAD for `fix`, `feature`, `major`, or `none` and checks that the README and changelog name it. It finds `VERSION`, `pyproject.toml`, `package.json`, `Cargo.toml`, `DESCRIPTION`, or a plugin manifest.
 * Claude now commits finished, checked work without asking and never pushes, opens pull requests, or pushes tags unless the user says so.
-* Added the plugin's first hook, `git_guard` (PreToolUse on Bash). It blocks a `git commit` whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message names Claude, and asks before a major bump, `git push`, or `gh pr create`. Repositories without a version file are left alone. The design principles now allow this one hook.
+* Added the plugin's first hook, `git_guard` (PreToolUse on Bash). It blocks a `git commit` whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message carries Claude attribution, and asks before a major bump, `git push`, or `gh pr create`. Repositories without a version file are left alone. The design principles now allow this one hook.
 
 ## 2.12.0 (2026-12-09)
 

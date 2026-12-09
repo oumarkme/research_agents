@@ -1,6 +1,6 @@
 ---
 name: research-planning
-description: 'Use when planning a research project or grant in genetics: aims, design, analysis plan, resources, risks. Not for analysis.'
+description: 'Use when planning a research project or grant in genetics: aims, design, analysis plan, resources, risks. Not for statistics (study-design).'
 ---
 
 # Research planning

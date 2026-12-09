@@ -1,6 +1,6 @@
 ---
 name: genomics-pitfalls
-description: 'Use when code or analysis handles coordinates, builds, variants, sample tables, or genotypes: checklist of genomic bug classes.'
+description: 'Use when code or analysis handles coordinates, builds, variants, sample tables, or genotypes: genomic bug classes. Not for swaps (sample-identity-and-contamination).'
 ---
 
 # Genomics and genomic prediction pitfalls

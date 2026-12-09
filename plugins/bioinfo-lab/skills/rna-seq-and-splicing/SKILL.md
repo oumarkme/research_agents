@@ -1,6 +1,6 @@
 ---
 name: rna-seq-and-splicing
-description: 'Use when analyzing bulk RNA-seq: strandedness, QC, quantification, differential expression, splicing, fusions.'
+description: 'Use when analyzing bulk RNA-seq: strandedness, QC, quantification, differential expression, splicing, fusions. Not for batch statistics (omics-statistics-and-batch).'
 ---
 
 # RNA-seq and splicing
