@@ -67,22 +67,30 @@ def check_versions(root, plugin, errors):
     return manifest
 
 
-def check_skill(path, skills, errors):
-    """Checks one SKILL.md: front matter, name, description, and size."""
-    text = read(path)
-    match = FRONT_MATTER.match(text)
+def front_matter(path, errors):
+    """Returns the parsed front matter as a dict, or None after an error."""
+    match = FRONT_MATTER.match(read(path))
     if not match:
         errors.append(f"{path}: no front matter")
-        return
+        return None
     try:
         front = yaml.safe_load(match.group(1))
     except yaml.YAMLError as error:
         reason = " ".join(str(error).split())
         errors.append(f"{path}: invalid YAML in front matter: {reason}")
-        return
+        return None
     if not isinstance(front, dict):
         errors.append(f"{path}: front matter is not a mapping")
-        return
+        return None
+    return front
+
+
+def check_skill(path, skills, errors):
+    """Checks one SKILL.md and returns its front matter, or None."""
+    text = read(path)
+    front = front_matter(path, errors)
+    if front is None:
+        return None
     for key in ("name", "description"):
         if not str(front.get(key) or "").strip():
             errors.append(f"{path}: front matter lacks {key}")
@@ -105,6 +113,7 @@ def check_skill(path, skills, errors):
     if size > SIZE_WARNING:
         print(f"::warning file={path}::SKILL.md is {size} bytes "
               f"(limit {SIZE_WARNING})")
+    return front
 
 
 def check_paths(skill_dir, errors):
@@ -132,6 +141,44 @@ def check_counts(root, plugin, manifest, count, errors):
                     f"{path}: states {stated} skills, found {count}")
 
 
+def as_list(value):
+    """Returns a front-matter list, accepting a comma-separated string."""
+    if isinstance(value, str):
+        return [v.strip() for v in value.split(",") if v.strip()]
+    return list(value or [])
+
+
+def check_agents(plugin, skills, skill_fronts, errors):
+    """Each agent names real skills; each forked skill names a real agent."""
+    agents = set()
+    for path in sorted((plugin / "agents").glob("*.md")):
+        front = front_matter(path, errors)
+        if front is None:
+            continue
+        agents.add(path.stem)
+        if front.get("name") != path.stem:
+            errors.append(f"{path}: name {front.get('name')} differs from "
+                          f"file name {path.stem}")
+        for key in ("description", "model", "effort"):
+            if not str(front.get(key) or "").strip():
+                errors.append(f"{path}: front matter lacks {key}")
+        for skill in as_list(front.get("skills")):
+            if skill not in skills:
+                errors.append(f"{path}: preloads missing skill {skill}")
+    for path, front in skill_fronts.items():
+        agent = str(front.get("agent") or "")
+        if agent in agents:
+            errors.append(
+                f"{path}: write agent {agent} as bioinfo-lab:{agent}")
+        elif agent.startswith("bioinfo-lab:"):
+            if agent.split(":", 1)[1] not in agents:
+                errors.append(f"{path}: names missing agent {agent}")
+            for key in ("model", "effort"):
+                if key in front:
+                    errors.append(f"{path}: {key} belongs in agent {agent}")
+    print(f"{len(agents)} agents checked")
+
+
 def main(argv):
     """Runs every check and returns the exit status."""
     if any(a in ("-h", "--help") for a in argv):
@@ -143,14 +190,16 @@ def main(argv):
     manifest = check_versions(root, plugin, errors)
     files = sorted((plugin / "skills").glob("*/SKILL.md"))
     skills = {f.parent.name for f in files}
+    fronts = {}
     for path in files:
-        check_skill(path, skills, errors)
+        front = check_skill(path, skills, errors)
+        if front is not None:
+            fronts[path] = front
     for skill_dir in sorted(p for p in (plugin / "skills").iterdir()
                             if p.is_dir()):
         check_paths(skill_dir, errors)
     check_counts(root, plugin, manifest, len(files), errors)
-    if any((plugin / "agents").glob("*.md")):
-        errors.append("this plugin ships no agents; use the built-in ones")
+    check_agents(plugin, skills, fronts, errors)
     for error in errors:
         print(f"::error::{error}")
     print(f"{len(files)} skills checked, {len(errors)} error(s)")

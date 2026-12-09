@@ -39,4 +39,6 @@ Check: version matches ours; fix confirmed.
 ## Record and report
 `analysis-log`: question, date retrieved, sources, version, not verified, recheck date. Report failing step, exit status, first error line, evidence, fix, rerun result. Ask first if the fix needs root or deleting outside your directory; corrupt read-only raw data are reported, not repaired.
 
+If the same failure survives two fixes, run `second-opinion` with the error, the log path, and what was tried before a third attempt.
+
 Seeds: `references/where-to-look.md`.

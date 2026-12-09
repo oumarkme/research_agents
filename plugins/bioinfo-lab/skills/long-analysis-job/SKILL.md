@@ -2,7 +2,7 @@
 name: long-analysis-job
 description: 'Use when a long or heavy sequencing analysis should run in its own context (QC, alignment, calling, assembly, workflows) with a log and a checked result. Not for reusable tools (coding-style).'
 context: fork
-model: sonnet
+agent: bioinfo-lab:pipeline-runner
 background: false
 ---
 

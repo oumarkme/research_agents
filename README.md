@@ -1,12 +1,12 @@
 # research_agents
 
-Genomics know-how for Claude: 89 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
+Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.10.1 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.12.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
-It adds no servers, hooks, settings, or agents, and it never reads your `CLAUDE.md`.
+It adds six agents, each behind one forked skill, and no servers, hooks, or settings. It never reads your `CLAUDE.md`.
 
 ## Install
 
@@ -68,14 +68,25 @@ To add the official skills (skip this if they already appear in your session):
 | Omics and statistics | RNA-seq, methylation, proteomics, study design, association studies, batch effects |
 | Engineering | workflows and containers, HPC sizing, failed jobs, profiling, tests and CI, storage |
 | Conduct and writing | ethics, data stewardship, trusted sources, writing, humanizer, translation, plots, slides, Office files, README, `git-versioning` |
-| Forked skills | `fact-lookup`, `literature-review`, `long-analysis-job`, `independent-review` run in their own context |
+| Forked skills | `fact-lookup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion` run in their own context, each with one plugin agent |
 | Setup | `claude-md-setup` helps you write your own `CLAUDE.md` |
 
 The full list with example requests is in [`skill-map.md`](plugins/bioinfo-lab/skills/start-here/references/skill-map.md).
 
 ### Agents and delegation
 
-The plugin ships no agents. `lab-team` explains when to use Claude Code's built-in `Explore`, `Plan`, `general-purpose`, and `web-fetch`, the forked skills above, `/code-review`, and `/advisor`. A subagent starts with no conversation history, and multi-agent runs used about 15 times the tokens of a chat, so delegate only parallel or bulky work.
+Skills supply the know-how; agents set the model, effort, and tools. Most work stays in your main session with skills. Six jobs that need a different tier or a fenced tool set run as plugin agents, each started by one forked skill. The main session starts them on its own when a skill's trigger fits; you do not switch models by hand:
+
+| Agent | Skill that starts it | Model, effort | Tools | Preloaded skills |
+|---|---|---|---|---|
+| `fact-checker` | `fact-lookup` | sonnet, low | web, read | `lab-rules`, `current-methods-lookup`, `trusted-sources` |
+| `literature-reviewer` | `literature-review` | sonnet, medium | web, read | `lab-rules`, `trusted-sources` |
+| `reviewer` | `independent-review` | opus, high | read-only, Bash for checks | `lab-rules`, `genomics-pitfalls`, `trusted-sources` |
+| `code-reviewer` | `code-check` | opus, high | read-only, Bash for git and tests | `lab-rules`, `coding-style`, `genomics-pitfalls` |
+| `consultant` | `second-opinion` | opus, high | read-only, web, Bash for small experiments | `lab-rules`, `coding-style`, `genomics-pitfalls`, `troubleshooting-failed-jobs` |
+| `pipeline-runner` | `long-analysis-job` | sonnet, medium | all | `lab-rules`, `genomics-pitfalls`, `sequencing-pipelines`, `troubleshooting-failed-jobs` |
+
+`lab-team` explains when to use these, Claude Code's built-in `Explore`, `Plan`, `general-purpose`, and `web-fetch`, and `/code-review`. A subagent starts with no conversation history, and multi-agent runs used about 15 times the tokens of a chat, so delegate only parallel or bulky work. The Claude web app's chat ignores plugin agents, so the six forked skills there run without their agent's model, effort, and tool settings (not tested); Cowork and Claude Code load them.
 
 ### Clean git history
 
@@ -84,6 +95,10 @@ The plugin ships no agents. `lab-team` explains when to use Claude Code's built-
 ```json
 { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }
 ```
+
+### Suggested models
+
+Write and debug with Sonnet as the main model (`/model sonnet`, effort medium). Three skills then hand work to Opus on their own: `code-check` after a code change, `independent-review` before results are shared, and `second-opinion` when the same error survives two fixes or a design choice is stuck. For analysis design and interpretation, Opus as the main model works too.
 
 ## Design principles
 
@@ -97,16 +112,16 @@ The plugin ships no agents. `lab-team` explains when to use Claude Code's built-
 
 * Skills are guidance, not validated pipelines. No skill has been tested end to end on real data, and the eval suite in `evals/` has not been run.
 * Instructions are advice, not enforcement. A rule that must never be skipped belongs in a hook or permission rule in your own settings.
-* Claude Code lists skill descriptions within 1% of the context window and drops the least-used ones first (names stay). With 89 skills, raise `skillListingBudgetFraction` (for example 0.02) in your settings; `/doctor` shows the cost.
+* Claude Code lists skill descriptions within 1% of the context window and drops the least-used ones first (names stay). With 91 skills, raise `skillListingBudgetFraction` (for example 0.02) in your settings; `/doctor` shows the cost.
 * Policy items taken from secondary sources (ICMJE and Springer Nature AI rules, data-protection and access-and-benefit-sharing law) must be checked against the official text.
 * Some sites block scripts (OMIM, UK Biobank, TAIR); use a browser.
-* Model aliases (`sonnet`, `opus`) in skill frontmatter follow the latest model of that family on purpose.
+* Model aliases (`sonnet`, `opus`) in agent frontmatter follow the latest model of that family on purpose.
 
 ## Contributing
 
-* Layout: `plugins/bioinfo-lab/skills/<name>/SKILL.md`, `.claude-plugin/`, `tests/`, `evals/` (outside the installed plugin; see `evals/README.md`), `docs/removed-rules.md`, `.github/workflows/ci.yml`.
+* Layout: `plugins/bioinfo-lab/skills/<name>/SKILL.md`, `plugins/bioinfo-lab/agents/<name>.md`, `.claude-plugin/`, `tests/`, `evals/` (outside the installed plugin; see `evals/README.md`), `docs/removed-rules.md`, `.github/workflows/ci.yml`.
 * A skill needs `name` equal to its folder and a `description` under 400 characters that leads with the trigger and ends with "Not for ... (other-skill)". Keep `SKILL.md` short; put detail in `references/`.
-* Check with `claude plugin validate .` in `plugins/bioinfo-lab` and `python -m pytest plugins/bioinfo-lab/tests -q`. CI also runs `.github/scripts/check_metadata.py`, which checks versions, front matter, skill names and pointers, named files, skill counts, and description and line limits.
+* Check with `claude plugin validate .` in `plugins/bioinfo-lab` and `python -m pytest plugins/bioinfo-lab/tests -q`. CI also runs `.github/scripts/check_metadata.py`, which checks versions, front matter, skill names and pointers, agents and the skills they name, named files, skill counts, and description and line limits.
 * Bump the version in `plugin.json` and here together. Open an issue for bugs or requests.
 
 ## References

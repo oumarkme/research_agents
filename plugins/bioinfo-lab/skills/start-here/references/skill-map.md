@@ -4,7 +4,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 
 | Area | Skills |
 |---|---|
-| Entry and rules | `start-here`, `lab-rules`, `lab-team`, `update`, `claude-md-setup`, `literature-review`, `long-analysis-job`, `independent-review`, `fact-lookup` |
+| Entry and rules | `start-here`, `lab-rules`, `lab-team`, `update`, `claude-md-setup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion`, `fact-lookup` |
 | Calling and QC | `run-qc-and-demultiplexing`, `short-read-germline-calling`, `exome-and-panel-analysis`, `sample-identity-and-contamination`, `sv-cnv-calling`, `somatic-calling`, `repeat-expansions`, `long-read-ont-pacbio`, `difficult-genes-and-mito`, `genome-browser-review` |
 | Assembly, annotation, references | `genome-assembly-and-curation`, `gene-annotation-te-repeats`, `pangenome-and-pav`, `reference-genome-selection`, `reference-genomes-and-liftover` |
 | Interpretation (human) | `variant-interpretation`, `annotation-and-databases`, `rare-disease-prioritization`, `pharmacogenomics-and-hla`, `clinical-pipeline-validation` |

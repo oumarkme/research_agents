@@ -35,3 +35,5 @@ Follow `git-versioning`: the `vx.x.x` rule and commit messages with no mention o
 ## Changing code
 
 Read the existing code first and make the smallest change that meets the specification; if an ambiguity changes results, ask. Write the expected result, then one test per behavior and edge case; run them and read the output. Choose C++ or Rust only when profiling shows Python or R is too slow or too large in memory, and state what was measured.
+
+After a non-trivial change (new function, changed logic, bug fix), run `code-check` before calling it done or committing, and fix what it reports. If the same error or failing test survives two fix attempts, or you cannot settle a design choice, run `second-opinion` before trying again.

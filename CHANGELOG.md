@@ -2,6 +2,19 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.12.0 (2026-12-09)
+
+* Added the `code-check` skill and its `code-reviewer` agent (opus, high, read-only). The main session can run it on its own after a non-trivial code change, so a Sonnet main session gets an Opus review without switching models.
+* Added the `second-opinion` skill and its `consultant` agent (opus, high, read-only). The main session runs it when the same error survives two fixes or a design choice is stuck; `coding-style` and `troubleshooting-failed-jobs` point to it. It replaces the `/advisor` suggestion in `lab-team`, `start-here`, and the READMEs.
+* The README suggests Sonnet as the main model for coding, with `code-check`, `independent-review`, and `second-opinion` handing work to Opus.
+
+## 2.11.0 (2026-12-09)
+
+* Added four plugin agents: `fact-checker`, `literature-reviewer`, `reviewer`, and `pipeline-runner`. Each sets the model, effort, and tools for one forked skill (`fact-lookup`, `literature-review`, `independent-review`, `long-analysis-job`) and preloads `lab-rules` and the skills the job needs.
+* The four forked skills now wait for their result (`background: false`); `fact-lookup` and `independent-review` ran in the background by default before.
+* `lab-team`, `start-here`, `lab-rules`, and the READMEs describe the agents. CI checks that each agent and the skills it names exist, and that forked skills name agents with the `bioinfo-lab:` prefix.
+* The poppler test keeps the rest of the environment, so it also passes on Windows.
+
 ## 2.10.1 (2026-12-01)
 
 * CI now also checks skill names, pointers between skills, named files, skill counts, the changelog version, and Python syntax. It installs OpenCC, so the Taiwan-spelling test runs, and uses current action versions.

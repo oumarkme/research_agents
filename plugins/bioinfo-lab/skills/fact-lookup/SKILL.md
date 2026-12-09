@@ -2,9 +2,8 @@
 name: fact-lookup
 description: 'Use to fetch version-sensitive facts from official pages (latest release, flags, database release, guideline version) in a separate context. Returns facts only. Not for choosing a method (current-methods-lookup).'
 context: fork
-agent: general-purpose
-model: sonnet
-effort: low
+agent: bioinfo-lab:fact-checker
+background: false
 ---
 
 # Fact lookup

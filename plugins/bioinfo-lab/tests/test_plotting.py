@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -72,7 +73,8 @@ def test_pdf_missing_poppler_clear_error(tmp_path):
     make_pdf(f)
     empty = tmp_path / "empty"
     empty.mkdir()
-    r = run("plotting/scripts/check_pdf.py", f, env={"PATH": str(empty)})
+    env = {**os.environ, "PATH": str(empty)}
+    r = run("plotting/scripts/check_pdf.py", f, env=env)
     assert r.returncode == 2
     assert "pdfinfo" in r.stdout + r.stderr and "poppler" in r.stdout + r.stderr
     assert "Traceback" not in r.stderr

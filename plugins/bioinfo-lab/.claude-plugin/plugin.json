@@ -1,8 +1,8 @@
 {
   "name": "bioinfo-lab",
   "displayName": "Bioinfo Lab",
-  "version": "2.10.1",
-  "description": "89 skills for bioinformatics, genetics, genomics and breeding research across all organisms.",
+  "version": "2.12.0",
+  "description": "91 skills and 6 agents for bioinformatics, genetics, genomics and breeding research across all organisms.",
   "author": {
     "name": "Bioinfo Lab maintainers"
   },

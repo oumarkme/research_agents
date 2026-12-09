@@ -9,7 +9,7 @@ Delegation is optional. A subagent starts with a fresh context (no conversation 
 
 ## Which agent
 
-This plugin ships no agents. Claude Code's built-in ones, and the forked skills here, cover the jobs:
+Most work stays in the main session with skills. This plugin ships six agents, each behind one forked skill: the agent sets the model, effort, and tools, and preloads the skills it needs. Claude Code's built-in agents cover the rest:
 
 | Job | Use |
 |---|---|
@@ -17,14 +17,14 @@ This plugin ships no agents. Claude Code's built-in ones, and the forked skills 
 | Plan a large change or analysis before doing it | `Plan` |
 | Multi-step work or web research in its own context | `general-purpose` |
 | Read known URLs | `web-fetch` |
-| Version-sensitive facts from the web | skill `fact-lookup` |
-| Literature search with verified citations | skill `literature-review` |
-| Heavy sequencing run with a log | skill `long-analysis-job` |
-| Independent check of claims, numbers, or a blind variant call | skill `independent-review` |
-| Review a code diff | `/code-review` |
-| Hard decision, stuck, or before declaring done | `/advisor <model>`, a setting in your own Claude Code |
+| Version-sensitive facts from the web | skill `fact-lookup` (agent `fact-checker`: sonnet, low, web and read tools) |
+| Literature search with verified citations | skill `literature-review` (agent `literature-reviewer`: sonnet, medium, web and read tools) |
+| Heavy sequencing run with a log | skill `long-analysis-job` (agent `pipeline-runner`: sonnet, medium, all tools) |
+| Independent check of claims, numbers, or a blind variant call | skill `independent-review` (agent `reviewer`: opus, high, read-only) |
+| Review a code change before calling it done | skill `code-check` (agent `code-reviewer`: opus, high, read-only); `/code-review` on request |
+| Stuck: the same error after two fixes, or a design choice you cannot settle | skill `second-opinion` (agent `consultant`: opus, high, read-only) |
 
-Forked skills take the whole task as their argument and start with no history. Pass `model` (an alias such as `haiku`, `sonnet`, `opus`) and `effort` per call when a job needs a different tier. `Explore` may run on a strong model, so pass `model: haiku` for plain searches. If a result is poor: sharper brief, then more effort, then a stronger model.
+Forked skills take the whole task as their argument, start with no history, and wait for the result. The plugin agents already load `lab-rules`, so the brief need not repeat it. For a built-in agent, pass `model` (an alias such as `haiku`, `sonnet`, `opus`) and `effort` per call when a job needs a different tier. `Explore` may run on a strong model, so pass `model: haiku` for plain searches. If a result is poor: sharper brief, then more effort, then a stronger model.
 
 ## Brief
 
@@ -33,7 +33,7 @@ The subagent sees nothing of this conversation; the prompt must stand alone. Inc
 * Objective in one sentence, and the decisions already made.
 * Exact inputs: paths, IDs, versions, and any lookup results (URL, version, date).
 * Output: format, destination path, and what "done" means in checkable terms.
-* The skills to call by name (a subagent can load any plugin skill with the Skill tool but does not know which one you want) and the rules it needs from `lab-rules`.
+* The skills to call by name (a subagent can load any plugin skill with the Skill tool but does not know which one you want) and, for a built-in agent, the rules it needs from `lab-rules`.
 * For an independent review: only the specification, files, and evidence, never your conclusion.
 
 Split by file or by question; never let two agents edit the same file. For multi-session work, point to `PROGRESS.md` (`analysis-log`).
