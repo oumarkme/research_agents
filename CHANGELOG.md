@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.14.2 (2026-12-09)
+
+* New projects set up by `git-versioning` now get a GPL-3.0-or-later `LICENSE` instead of MIT, with the GNU notice in the README and the SPDX identifier in package metadata; the `project-readme` template header follows. Existing projects keep their license unless the user asks.
+
 ## 2.14.1 (2026-12-09)
 
 * Changed the plugin license from MIT to GPL-3.0-or-later (`LICENSE`, `plugins/bioinfo-lab/LICENSE`, `plugin.json`, README). Versions up to 2.14.0 stay available under MIT.

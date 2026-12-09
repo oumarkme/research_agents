@@ -2,7 +2,7 @@
 
 Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.14.1 · License: GPL-3.0-or-later · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.14.2 · License: GPL-3.0-or-later · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
@@ -90,7 +90,7 @@ Skills supply the know-how; agents set the model, effort, and tools. Most work s
 
 ### Clean git history
 
-`git-versioning` keeps the version as `vx.x.x`: every fix +0.0.1, every new function +0.1.0, +1.0.0 only when you ask. Before each commit its `check_bump.py` compares the staged version with the last commit and the README and changelog. Claude commits finished, checked work on its own without asking and never pushes unless you say so. The plugin's `git_guard` hook enforces this: it blocks a commit without a one-step bump, with the new version missing from the README or changelog, or with Claude attribution, and every `git push`, `gh pr create`, and major bump waits for your approval. Repositories without a version file are not touched. The `git-versioning` skill also gives each project an MIT `LICENSE` and a README written for strangers, and keeps Claude out of commits, pull requests, and tracked files. Claude Code adds attribution by default, so also set this in your own `settings.json`:
+`git-versioning` keeps the version as `vx.x.x`: every fix +0.0.1, every new function +0.1.0, +1.0.0 only when you ask. Before each commit its `check_bump.py` compares the staged version with the last commit and the README and changelog. Claude commits finished, checked work on its own without asking and never pushes unless you say so. The plugin's `git_guard` hook enforces this: it blocks a commit without a one-step bump, with the new version missing from the README or changelog, or with Claude attribution, and every `git push`, `gh pr create`, and major bump waits for your approval. Repositories without a version file are not touched. The `git-versioning` skill also gives each new project a GPL-3.0-or-later `LICENSE` and a README written for strangers, and keeps Claude out of commits, pull requests, and tracked files. Claude Code adds attribution by default, so also set this in your own `settings.json`:
 
 ```json
 { "attribution": { "commit": "", "pr": "", "sessionUrl": false } }

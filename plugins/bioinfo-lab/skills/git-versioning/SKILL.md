@@ -26,7 +26,7 @@ Every commit that changes the project changes the version; there is no exception
 
 ## Project defaults
 
-Every project gets an MIT `LICENSE`, a README for strangers (`project-readme`), a `.gitignore`, and one version file: `references/project-defaults.md`.
+Every project gets a GPL-3.0-or-later `LICENSE`, a README for strangers (`project-readme`), a `.gitignore`, and one version file: `references/project-defaults.md`.
 
 ## Commits, docs, and pull requests
 

@@ -7,7 +7,7 @@
 
 One-line tagline: what it does for whom.
 
-Status: stable | experimental | archived · Version: vX.Y.Z · License: MIT
+Status: stable | experimental | archived · Version: vX.Y.Z · License: GPL-3.0-or-later
 
 What it does and why it is useful, in 2-3 sentences. Name the inputs and the outputs.
 
