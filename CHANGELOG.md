@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.14.1 (2026-12-09)
+
+* Changed the plugin license from MIT to GPL-3.0-or-later (`LICENSE`, `plugins/bioinfo-lab/LICENSE`, `plugin.json`, README). Versions up to 2.14.0 stay available under MIT.
+
 ## 2.14.0 (2026-12-09)
 
 * Renamed `claude-md-setup` to `lab-setup`; type `/bioinfo-lab:lab-setup` instead of the old command.

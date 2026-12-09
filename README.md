@@ -2,7 +2,7 @@
 
 Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.14.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.14.1 · License: GPL-3.0-or-later · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
@@ -132,4 +132,8 @@ Claude documentation: [marketplaces](https://code.claude.com/docs/en/plugin-mark
 
 ## License
 
-MIT. See `LICENSE`.
+Copyright (C) 2026 Jen-Hsiang Ou
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License in `LICENSE` for details.
+
+Versions up to 2.14.0 were released under the MIT License.
