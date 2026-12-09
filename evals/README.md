@@ -1,6 +1,6 @@
 # Evals for bioinfo-lab
 
-Not part of the installed plugin: this folder sits outside `plugins/bioinfo-lab/`, and the marketplace entry installs only that folder. `claude plugin eval` requires the eval folder inside the plugin and rejects `..`, so `run.sh` links it in for the run and removes the link afterwards.
+Not part of the installed plugin: this folder sits outside `plugins/bioinfo-lab/`, and the marketplace entry installs only that folder. `claude plugin eval` requires the eval folder inside the plugin and refuses a link that points outside it, so `run.sh` copies the suite in for the run, copies the results back to `evals/results/` (git-ignored), and removes the copy.
 
 All fixtures are synthetic and are written by each case's `fixture.sh` (needs `--scaffold`; the scripts are in this repository). Free graders: `regex`, `tool_used`, `file_exists`. Cases `claude-md-setup-no-project-file` has one `llm` grader (judge model: Haiku). Cases tagged `paid-web` need `--allow-tools WebSearch WebFetch Agent`.
 

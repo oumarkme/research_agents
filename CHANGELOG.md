@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.13.2 (2026-12-09)
+
+* `evals/run.sh` copies the suite into the plugin for the run instead of linking it, because `claude plugin eval` now refuses a link that points outside the plugin. It copies results back to `evals/results/` (git-ignored) and removes the copy.
+
 ## 2.13.1 (2026-12-09)
 
 * Shortened every skill description to about 110 characters (19,014 to 13,342 characters in total), so the skill listing no longer drops the descriptions of the last third of the skills.
