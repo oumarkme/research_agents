@@ -1,6 +1,6 @@
 ---
 name: bacterial-genome-assembly-annotation
-description: 'Use when assembling, polishing, annotating, and checking a bacterial isolate genome from long or hybrid reads. Not for AMR calls (amr-genotype-phenotype).'
+description: 'Use when assembling, polishing, and annotating a bacterial isolate genome. Not for AMR calls (amr-genotype-phenotype).'
 ---
 
 # Bacterial genome assembly and annotation

@@ -1,6 +1,6 @@
 ---
 name: genome-browser-review
-description: 'Use when visually reviewing variants, SVs, repeats, or splicing in a genome browser, or saving screenshots and review decisions. Not for figure design (plotting).'
+description: 'Use when visually reviewing variants, SVs, or splicing in a genome browser and saving screenshots and decisions. Not for figures (plotting).'
 ---
 
 # Genome browser review

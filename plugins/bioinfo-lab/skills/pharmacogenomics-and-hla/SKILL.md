@@ -1,6 +1,6 @@
 ---
 name: pharmacogenomics-and-hla
-description: 'Use when calling human star alleles, diplotypes, or HLA types from WGS, WES, RNA, or arrays, or reporting drug-gene results. Not for general variant classification (variant-interpretation).'
+description: 'Use when calling human star alleles, diplotypes, or HLA types, or reporting drug-gene results. Not for ACMG (variant-interpretation).'
 ---
 
 # Pharmacogenomics and HLA

@@ -1,6 +1,6 @@
 ---
 name: rna-seq-and-splicing
-description: 'Use when analyzing bulk RNA-seq in any organism: strandedness, QC, quantification, differential expression, splicing, fusions, or human rare-disease outliers. Not for assay planning (sample-and-assay-planning).'
+description: 'Use when analyzing bulk RNA-seq: strandedness, QC, quantification, differential expression, splicing, fusions.'
 ---
 
 # RNA-seq and splicing

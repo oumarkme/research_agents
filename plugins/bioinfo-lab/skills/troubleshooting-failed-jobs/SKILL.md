@@ -1,6 +1,6 @@
 ---
 name: troubleshooting-failed-jobs
-description: 'Use when a pipeline step, container, or job fails, hangs, is killed, or leaves empty or truncated output. Not for sizing before launch (hpc-resource-planning).'
+description: 'Use when a pipeline step, container, or job fails, hangs, is killed, or leaves empty output. Not for sizing (hpc-resource-planning).'
 ---
 
 # Troubleshooting failed jobs

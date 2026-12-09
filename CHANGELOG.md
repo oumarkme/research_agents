@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.13.1 (2026-12-09)
+
+* Shortened every skill description to about 110 characters (19,014 to 13,342 characters in total), so the skill listing no longer drops the descriptions of the last third of the skills.
+
 ## 2.13.0 (2026-12-09)
 
 * `git-versioning` makes the version rule strict: every fix +0.0.1, every new function +0.1.0, major only when the user asks, and no commit without a bump except a repair of the previous unpushed commit.

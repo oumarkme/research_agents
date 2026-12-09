@@ -1,6 +1,6 @@
 ---
 name: storage-and-data-lifecycle
-description: 'Use when planning storage, compression, transfer, checksums, backup, retention, or cleanup of sequencing data. Not for directory layout and metadata (data-stewardship).'
+description: 'Use when planning storage, compression, transfer, checksums, backup, or cleanup of sequencing data. Not for layout (data-stewardship).'
 ---
 
 # Storage and data lifecycle

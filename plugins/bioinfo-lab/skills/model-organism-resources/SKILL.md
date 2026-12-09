@@ -1,6 +1,6 @@
 ---
 name: model-organism-resources
-description: 'Use when looking up genes, alleles, phenotypes, orthologs, or GO annotations for a model organism, or citing and downloading these resources. Not for crop or livestock databases (trusted-sources).'
+description: 'Use when looking up genes, alleles, phenotypes, or GO annotations for a model organism. Not for crop or livestock databases (trusted-sources).'
 ---
 
 # Model-organism resources

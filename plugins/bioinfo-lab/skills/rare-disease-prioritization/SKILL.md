@@ -1,6 +1,6 @@
 ---
 name: rare-disease-prioritization
-description: 'Use when ranking human candidate variants in a proband, trio, or family: filter ladder, inheritance models, phenotype ranking, reanalysis. Not for ACMG classification (variant-interpretation).'
+description: 'Use when ranking candidate variants in a human proband, trio, or family. Not for ACMG classification (variant-interpretation).'
 ---
 
 # Rare-disease prioritization

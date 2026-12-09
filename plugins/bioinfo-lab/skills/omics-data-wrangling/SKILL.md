@@ -1,6 +1,6 @@
 ---
 name: omics-data-wrangling
-description: 'Use when reshaping, filtering, or joining large genomic tables and intervals. Not for coordinate and build bug classes (genomics-pitfalls) or code style (coding-style).'
+description: 'Use when reshaping, filtering, or joining large genomic tables and intervals. Not for coordinate bugs (genomics-pitfalls).'
 ---
 
 # Omics data wrangling

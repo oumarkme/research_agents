@@ -1,6 +1,6 @@
 ---
 name: office-files
-description: 'Use when creating or editing a Word (.docx), Excel (.xlsx), or PowerPoint (.pptx) file: official document skills if available, else Python. Not for slide deck content and design (slides).'
+description: 'Use when creating or editing a Word, Excel, or PowerPoint file. Not for slide deck content and design (slides).'
 ---
 
 # Office files

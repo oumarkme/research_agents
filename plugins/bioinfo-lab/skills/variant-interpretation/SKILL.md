@@ -1,6 +1,6 @@
 ---
 name: variant-interpretation
-description: 'Use when classifying or reviewing human germline variants: ACMG/AMP with ClinGen refinements, evidence table, build and transcript rules, report fields. Not for somatic variants or pipeline validation.'
+description: 'Use when classifying human germline variants with ACMG/AMP and ClinGen rules. Not for somatic variants.'
 ---
 
 # Germline variant interpretation

@@ -1,6 +1,6 @@
 ---
 name: non-human-genomes-and-polyploidy
-description: 'Use when working on non-human genomes (crops, trees, livestock, companion, model, wildlife): reference, ploidy, heterozygosity, sex chromosomes, GBS, arrays. Not for prediction (genomic-prediction).'
+description: 'Use when working on non-human genomes: reference, ploidy, heterozygosity, sex chromosomes. Not for prediction (genomic-prediction).'
 ---
 
 # Non-human genomes and polyploidy

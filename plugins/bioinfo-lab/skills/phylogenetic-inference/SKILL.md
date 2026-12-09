@@ -1,6 +1,6 @@
 ---
 name: phylogenetic-inference
-description: 'Use when building a maximum-likelihood tree from DNA, codon, or protein sequences of any organism: alignment, trimming, model choice, support, rooting, reporting. Not for gene-tree discordance or selection tests (species-tree-and-selection).'
+description: 'Use when building a maximum-likelihood tree: alignment, trimming, model, support, rooting. Not for species trees (species-tree-and-selection).'
 ---
 
 # Phylogenetic inference

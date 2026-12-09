@@ -1,6 +1,6 @@
 ---
 name: amr-genotype-phenotype
-description: 'Use when detecting antimicrobial resistance genes and mutations in bacterial genomes and relating them to phenotype. Not for building the assembly (bacterial-genome-assembly-annotation).'
+description: 'Use when detecting AMR genes and mutations in bacterial genomes and linking them to phenotype. Not for assembly (bacterial-genome-assembly-annotation).'
 ---
 
 # AMR genotype and phenotype

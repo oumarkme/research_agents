@@ -1,6 +1,6 @@
 ---
 name: metagenomics
-description: 'Use when analyzing 16S or shotgun microbiome data: host removal, profiling, assembly and binning, contamination controls, compositional statistics, STORMS reporting. Not for isolate genome assembly (bacterial-genome-assembly-annotation).'
+description: 'Use when analyzing shotgun microbiome data: host removal, profiling, binning, contamination, compositional stats. Not for isolates.'
 ---
 
 # Metagenomics

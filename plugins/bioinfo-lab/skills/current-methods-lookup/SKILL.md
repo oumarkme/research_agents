@@ -1,6 +1,6 @@
 ---
 name: current-methods-lookup
-description: 'Use when a decision depends on version-sensitive facts: choosing a tool, options, thresholds, database releases, benchmarks, or guidelines. Not for stable principles already covered by the domain skill.'
+description: 'Use when a decision depends on version-sensitive facts: tool choice, options, thresholds, database releases, guidelines.'
 ---
 
 # Current methods lookup

@@ -1,6 +1,6 @@
 ---
 name: coding-style
-description: 'Use before writing, changing, or reviewing code in Python, R, C++, Rust, shell, LaTeX, Nextflow, or Snakemake: Google style, project layout, tests, reproducibility. Not for pipeline tests and CI (pipeline-testing-and-ci).'
+description: 'Use before writing, changing, or reviewing code (Python, R, C++, Rust, shell, Nextflow, Snakemake): style, layout, tests. Not for CI (pipeline-testing-and-ci).'
 ---
 
 # Coding style and project layout

@@ -1,6 +1,6 @@
 ---
 name: writing
-description: 'Use whenever you draft or edit prose in a file (manuscript, abstract, methods, caption, README, report, grant): American academic English, humanizer pass, lint script. Not for the audit-only clean pass (humanizer).'
+description: 'Use whenever you draft or edit prose in a file (paper, methods, caption, report, grant): American academic English. Not for audits (humanizer).'
 ---
 
 # Writing (academic English)

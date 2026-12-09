@@ -1,6 +1,6 @@
 ---
 name: access-benefit-sharing-and-data-governance
-description: 'Use when you sample, sequence, or share data from wild, germplasm, microbial, or community-held material across borders. Not for consent and authorship (research-ethics).'
+description: 'Use when sampling or sharing wild, germplasm, microbial, or community-held material across borders (Nagoya, DSI, CARE). Not for consent (research-ethics).'
 ---
 
 # Access, benefit sharing, and data governance

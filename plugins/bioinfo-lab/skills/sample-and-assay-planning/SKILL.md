@@ -1,6 +1,6 @@
 ---
 name: sample-and-assay-planning
-description: 'Use when planning sampling, DNA or RNA extraction QC, assay choice, replicates, controls, batch layout, or sample tracking for a genomics study in any organism. Not for analysis.'
+description: 'Use when planning sampling, extraction QC, assay choice, replicates, controls, batch layout, or sample tracking.'
 ---
 
 # Sample and assay planning

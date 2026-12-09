@@ -1,6 +1,6 @@
 ---
 name: research-planning
-description: 'Use when planning a research project, grant, or study in human, animal, or plant genetics: aims, design, analysis plan, resources, risks. Follow the funder template. Not for analysis.'
+description: 'Use when planning a research project or grant in genetics: aims, design, analysis plan, resources, risks. Not for analysis.'
 ---
 
 # Research planning

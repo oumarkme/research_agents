@@ -1,6 +1,6 @@
 ---
 name: short-read-germline-calling
-description: 'Use when aligning short reads and calling, joint genotyping, filtering, or benchmarking germline SNVs and indels from WGS, WES, or panels. Not for SV or CNV (sv-cnv-calling), tumor samples (somatic-calling), or annotation.'
+description: 'Use when aligning short reads and calling, genotyping, filtering, or benchmarking germline SNVs and indels. Not for SVs (sv-cnv-calling).'
 ---
 
 # Short-read germline calling

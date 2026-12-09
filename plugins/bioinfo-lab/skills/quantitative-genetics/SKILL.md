@@ -1,6 +1,6 @@
 ---
 name: quantitative-genetics
-description: 'Use when designing or analyzing breeding data in plants or animals: heritability, BLUP, GBLUP, single-step models, multi-environment trials, G x E, selection response, genetic gain. Not for validation (genomic-prediction).'
+description: 'Use when analyzing breeding data: heritability, BLUP, GBLUP, single-step, G x E, genetic gain. Not for validation (genomic-prediction).'
 ---
 
 # Quantitative genetics for breeding

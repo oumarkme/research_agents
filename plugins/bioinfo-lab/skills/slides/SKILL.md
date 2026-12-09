@@ -1,6 +1,6 @@
 ---
 name: slides
-description: 'Use when the user asks for a slide deck, presentation, talk, PowerPoint, or PDF slides: builds it from the newest copy of the oumarkme/slide_template (PowerPoint by default, HTML on request).'
+description: 'Use when the user asks for a slide deck, presentation, or talk: builds it from the newest oumarkme/slide_template.'
 ---
 
 # Slides

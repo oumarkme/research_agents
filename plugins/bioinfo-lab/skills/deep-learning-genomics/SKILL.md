@@ -1,6 +1,6 @@
 ---
 name: deep-learning-genomics
-description: 'Use when training, validating, or applying neural models to genomic data (variant effect predictors, sequence models, basecallers). Not for polygenic or genomic prediction (genomic-prediction).'
+description: 'Use when training, validating, or applying neural models to genomic data. Not for polygenic or genomic prediction (genomic-prediction).'
 ---
 
 # Deep learning in genomics

@@ -1,6 +1,6 @@
 ---
 name: trusted-sources
-description: 'Use before any scientific fact, reference, database record, or software lookup: source tiers, a catalog of trustworthy genomic and genetic resources, and labels for what was verified. Not for choosing a method (current-methods-lookup).'
+description: 'Use before any scientific fact, reference, or database lookup: source tiers, trusted genomic resources, verification labels.'
 ---
 
 # Trusted sources

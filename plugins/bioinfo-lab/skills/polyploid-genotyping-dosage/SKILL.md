@@ -1,6 +1,6 @@
 ---
 name: polyploid-genotyping-dosage
-description: 'Use when calling or analyzing genotypes in polyploid crops as allele dosage (0 to ploidy). Not for reference choice (non-human-genomes-and-polyploidy) or assembly (genome-assembly-and-curation).'
+description: 'Use when calling or analyzing polyploid genotypes as allele dosage. Not for reference choice (non-human-genomes-and-polyploidy).'
 ---
 
 # Polyploid genotyping and dosage

@@ -1,6 +1,6 @@
 ---
 name: genomic-prediction
-description: 'Use when building, validating, or reporting genomic prediction or polygenic scores in crops, livestock, or humans. Not for general design (study-design) or association testing (association-studies).'
+description: 'Use when building or validating genomic prediction or polygenic scores in crops, livestock, or humans. Not for GWAS (association-studies).'
 ---
 
 # Genomic prediction and polygenic scores

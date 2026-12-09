@@ -1,6 +1,6 @@
 ---
 name: code-check
-description: 'Use after a non-trivial code change (new function, changed logic, bug fix, pipeline step) and before calling it done or committing: independent review of the diff on a stronger model. Skip typos, formatting, and docs. Not for analysis claims or numbers (independent-review).'
+description: 'Use after a non-trivial code change, before calling it done or committing: independent diff review on a stronger model. Not for numbers (independent-review).'
 context: fork
 agent: bioinfo-lab:code-reviewer
 background: false

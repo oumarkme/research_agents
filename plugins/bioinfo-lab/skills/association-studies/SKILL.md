@@ -1,6 +1,6 @@
 ---
 name: association-studies
-description: 'Use when running or reviewing GWAS, QTL mapping, or Mendelian randomization in humans, crops, or livestock. Not for general design (study-design) or prediction models (genomic-prediction).'
+description: 'Use when running or reviewing GWAS, QTL mapping, or Mendelian randomization in any species. Not for prediction (genomic-prediction).'
 ---
 
 # Association studies

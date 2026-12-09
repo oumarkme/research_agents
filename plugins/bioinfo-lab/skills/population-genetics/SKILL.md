@@ -1,6 +1,6 @@
 ---
 name: population-genetics
-description: 'Use when computing PCA, ancestry, admixture, kinship, IBD, Fst, or selection scans in any organism, or building a reference panel. Not for GWAS covariates and mixed models (association-studies).'
+description: 'Use when computing PCA, ancestry, admixture, kinship, IBD, Fst, or selection scans. Not for GWAS covariates (association-studies).'
 ---
 
 # Population genetics

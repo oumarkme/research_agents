@@ -1,6 +1,6 @@
 ---
 name: data-stewardship
-description: 'Use when planning, organizing, documenting, or sharing research data in any organism: layout, metadata, provenance, FAIR, repositories, data management plans. Not for analysis.'
+description: 'Use when planning, organizing, or sharing research data: layout, metadata, provenance, FAIR, repositories, DMPs. Not for analysis.'
 ---
 
 # Data stewardship

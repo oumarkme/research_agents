@@ -1,6 +1,6 @@
 ---
 name: ai-tools-in-analysis
-description: 'Use when an AI coding or writing assistant helps with analysis code, numbers, or text: what to delegate, verification, provenance, disclosure. Not for editing prose tells (humanizer).'
+description: 'Use when an AI assistant helps with analysis code, numbers, or text: delegation, verification, disclosure. Not for prose tells (humanizer).'
 ---
 
 # AI tools in analysis

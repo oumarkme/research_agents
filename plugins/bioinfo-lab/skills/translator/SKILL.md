@@ -1,6 +1,6 @@
 ---
 name: translator
-description: "Use for any translation of academic text between American academic English and another language (target language as the user names it): manuscripts, abstracts, captions, letters, READMEs."
+description: 'Use for translating academic text between American English and another language: manuscripts, abstracts, captions, letters.'
 ---
 
 # Translator (academic English ⇄ any language)

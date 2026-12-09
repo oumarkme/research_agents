@@ -1,6 +1,6 @@
 ---
 name: repeat-expansions
-description: 'Use when testing human samples for pathogenic repeat expansions (FMR1, C9orf72, RFC1, HTT) from short or long reads. Not for SNV and indel calling (short-read-germline-calling) or SV calling (sv-cnv-calling).'
+description: 'Use when testing human samples for pathogenic repeat expansions (FMR1, C9orf72, RFC1, HTT). Not for SVs (sv-cnv-calling).'
 ---
 
 # Repeat expansions

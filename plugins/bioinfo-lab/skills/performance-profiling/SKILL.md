@@ -1,6 +1,6 @@
 ---
 name: performance-profiling
-description: 'Use when a step is slower or heavier than expected and you must find the bottleneck and tune threads, I/O, compression, or indexing. Not for sizing a new job (hpc-resource-planning).'
+description: 'Use when a step is slower or heavier than expected: find the bottleneck, tune threads, I/O, compression. Not for sizing (hpc-resource-planning).'
 ---
 
 # Performance profiling

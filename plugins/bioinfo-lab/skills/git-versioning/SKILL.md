@@ -1,6 +1,6 @@
 ---
 name: git-versioning
-description: 'Use when committing, tagging, versioning, or writing docs, changelogs, or pull requests for a software project: every fix +0.0.1, every new function +0.1.0, major only on request, a bump check before each commit, commits without asking, never pushes unasked, no mention of Claude. Not for code style (coding-style).'
+description: 'Use when committing, versioning, or writing changelogs or pull requests: fix +0.0.1, feature +0.1.0, commit unasked, never push unasked.'
 ---
 
 # Git versioning and clean commits

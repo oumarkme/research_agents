@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: 'Use when auditing or cleaning text that already exists: measured AI tells, invisible characters, preserved numbers, identifiers, citations. Called by writing. Not for drafting (writing); not a detector-evasion tool.'
+description: 'Use when auditing or cleaning existing text for AI tells and invisible characters, keeping numbers and citations. Not for drafting (writing).'
 ---
 
 # Humanizer

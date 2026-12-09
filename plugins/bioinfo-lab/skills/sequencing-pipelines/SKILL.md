@@ -1,6 +1,6 @@
 ---
 name: sequencing-pipelines
-description: 'Use when building or validating sequencing analysis: short- and long-read QC, alignment, variant calling, benchmarking, assembly, pangenomes, and workflow managers. Not for tests and CI (pipeline-testing-and-ci).'
+description: 'Use when building or validating sequencing analysis: QC, alignment, calling, benchmarking, assembly. Not for CI (pipeline-testing-and-ci).'
 ---
 
 # Sequencing pipelines

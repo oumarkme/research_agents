@@ -1,6 +1,6 @@
 ---
 name: reference-genome-selection
-description: 'Use when choosing or recording the reference assembly and annotation for a non-human eukaryote project, or deciding on a new one. Not for liftover mechanics (reference-genomes-and-liftover).'
+description: 'Use when choosing or recording the reference assembly and annotation for a non-human eukaryote. Not for liftover (reference-genomes-and-liftover).'
 ---
 
 # Reference genome selection (non-human)

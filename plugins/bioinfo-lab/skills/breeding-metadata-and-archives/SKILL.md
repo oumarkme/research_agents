@@ -1,6 +1,6 @@
 ---
 name: breeding-metadata-and-archives
-description: 'Use when describing or sharing phenotype, sample, and sequence data from breeding or agricultural projects (MIAPPE, BrAPI, ontologies, FAANG, ENA, EVA). Not for general data layout or DMPs (data-stewardship).'
+description: 'Use when describing or depositing breeding and agricultural data (MIAPPE, BrAPI, FAANG, ENA, EVA). Not for DMPs (data-stewardship).'
 ---
 
 # Breeding metadata and archives

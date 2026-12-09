@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: 'Use when stuck mid-task: the same error or failing test after two fix attempts, a fix that keeps breaking something else, or a design choice you cannot settle. A stronger model diagnoses and names the next step. Not for reviewing a finished change (code-check).'
+description: 'Use when stuck: same error after two fixes, a fix that keeps breaking things, or a design you cannot settle. A stronger model diagnoses.'
 context: fork
 agent: bioinfo-lab:consultant
 background: false

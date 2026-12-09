@@ -1,6 +1,6 @@
 ---
 name: agricultural-microbiome
-description: 'Use when planning or reporting rumen, soil, or rhizosphere microbiome studies: sampling, controls, amplicon versus shotgun, host reads, reporting standards. Not for read-level analysis (amplicon-metabarcoding-analysis, metagenomics).'
+description: 'Use when planning rumen, soil, or rhizosphere microbiome studies: sampling, controls, amplicon vs shotgun. Not for read analysis (metagenomics).'
 ---
 
 # Agricultural microbiome

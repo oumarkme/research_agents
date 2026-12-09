@@ -1,6 +1,6 @@
 ---
 name: clinical-pipeline-validation
-description: 'Use when validating, freezing, or changing a human diagnostic NGS bioinformatics pipeline, or preparing evidence for accreditation. Not for variant classification (variant-interpretation).'
+description: 'Use when validating or changing a human diagnostic NGS pipeline or preparing accreditation evidence. Not for classification (variant-interpretation).'
 ---
 
 # Clinical pipeline validation

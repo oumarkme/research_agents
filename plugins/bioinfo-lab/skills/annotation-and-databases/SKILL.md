@@ -1,6 +1,6 @@
 ---
 name: annotation-and-databases
-description: 'Use when annotating variants in any organism: consequence tools, transcript sets, frequency, constraint, and clinical database releases, or species databases. Not for classification (variant-interpretation).'
+description: 'Use when annotating variants in any organism: consequence tools, transcripts, frequency and clinical databases. Not for classification (variant-interpretation).'
 ---
 
 # Annotation and databases

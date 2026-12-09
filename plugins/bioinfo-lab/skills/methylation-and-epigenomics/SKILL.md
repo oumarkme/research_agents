@@ -1,6 +1,6 @@
 ---
 name: methylation-and-epigenomics
-description: 'Use when analyzing methylation (human arrays, bisulfite, EM-seq, ONT), ChIP-seq or ATAC-seq peaks, human episignatures, or cell composition, in any organism. Not for expression analysis (rna-seq-and-splicing).'
+description: 'Use when analyzing methylation (arrays, bisulfite, EM-seq, ONT), ChIP-seq, ATAC-seq, or episignatures. Not for expression (rna-seq-and-splicing).'
 ---
 
 # Methylation and epigenomics

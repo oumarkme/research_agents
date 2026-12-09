@@ -1,6 +1,6 @@
 ---
 name: amplicon-metabarcoding-analysis
-description: 'Use when analyzing 16S, 18S, ITS, or other amplicon or eDNA metabarcoding reads: ASVs, taxonomy, controls, contamination, reporting. Not for shotgun metagenomes (metagenomics).'
+description: 'Use when analyzing 16S, 18S, ITS, or eDNA amplicon reads: ASVs, taxonomy, controls. Not for shotgun data (metagenomics).'
 ---
 
 # Amplicon and metabarcoding analysis

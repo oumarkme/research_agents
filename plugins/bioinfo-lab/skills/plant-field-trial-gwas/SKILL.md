@@ -1,6 +1,6 @@
 ---
 name: plant-field-trial-gwas
-description: 'Use when running GWAS or QTL mapping on replicated, spatially modelled field trials, single or multi-environment. Not for generic association QC (association-studies).'
+description: 'Use when running GWAS or QTL mapping on replicated, spatially modelled field trials. Not for generic GWAS QC (association-studies).'
 ---
 
 # Plant field-trial GWAS

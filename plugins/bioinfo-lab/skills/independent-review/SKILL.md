@@ -1,6 +1,6 @@
 ---
 name: independent-review
-description: 'Use once before results are reported or shared: independent check of analysis claims, numbers, citations, or a blind variant classification, in a fresh context. Not for code changes (code-check).'
+description: 'Use once before results are reported or shared: fresh-context check of claims, numbers, citations, or a blind classification. Not for code (code-check).'
 context: fork
 agent: bioinfo-lab:reviewer
 background: false
