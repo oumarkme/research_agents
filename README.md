@@ -2,11 +2,11 @@
 
 Genomics know-how for Claude: 91 skills that help with bioinformatics, genetics, genomics, and breeding in any organism.
 
-Status: stable · Version: 2.13.4 · License: MIT · Research use only · Plugin: `bioinfo-lab`
+Status: stable · Version: 2.14.0 · License: MIT · Research use only · Plugin: `bioinfo-lab`
 
 Ask Claude a research question in plain language and the matching skill loads. Each skill states the decision criteria and failure modes for its task, looks up version-sensitive facts instead of answering from memory (`current-methods-lookup`), and says how to verify the result. It covers sequencing QC and variant calling, human variant interpretation, breeding and genomic prediction, microbial and pathogen genomics, phylogenetics, omics assays, statistics, data stewardship, and scientific writing.
 
-It adds six agents, each behind one forked skill, and one hook that enforces the version and commit rules; no servers or settings. It never edits your `CLAUDE.md` unless you run `/bioinfo-lab:claude-md-setup`.
+It adds six agents, each behind one forked skill, and one hook that enforces the version and commit rules; no servers or settings. It never edits your `CLAUDE.md` or `settings.json` unless you run `/bioinfo-lab:lab-setup` and approve the change.
 
 ## Install
 
@@ -39,7 +39,7 @@ More examples:
 | "Classify this BRCA2 variant." | `variant-interpretation` |
 | "Assemble this bacterial isolate and find resistance genes." | `bacterial-genome-assembly-annotation`, `amr-genotype-phenotype` |
 | "Build a species tree and test for selection." | `phylogenetic-inference`, `species-tree-and-selection` |
-| "/bioinfo-lab:claude-md-setup" (typed by you; it never loads on its own) | `claude-md-setup` |
+| "/bioinfo-lab:lab-setup" (typed by you; it never loads on its own) | `lab-setup` |
 | "Make slides for a 10-minute talk." (PowerPoint by default, HTML on request) | `slides`, `plotting` |
 
 ## Office files
@@ -69,7 +69,7 @@ To add the official skills (skip this if they already appear in your session):
 | Engineering | workflows and containers, HPC sizing, failed jobs, profiling, tests and CI, storage |
 | Conduct and writing | ethics, data stewardship, trusted sources, writing, humanizer, translation, plots, slides, Office files, README, `git-versioning` |
 | Forked skills | `fact-lookup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion` run in their own context, each with one plugin agent |
-| Setup | `claude-md-setup` helps you write your own `CLAUDE.md` |
+| Setup | `lab-setup` audits and improves your own `CLAUDE.md` and `settings.json` (global, project, local), with a backup and your approval before any write |
 
 The full list with example requests is in [`skill-map.md`](plugins/bioinfo-lab/skills/start-here/references/skill-map.md).
 
@@ -105,13 +105,13 @@ Write and debug with Sonnet as the main model (`/model sonnet`, effort medium). 
 1. As few restrictions as possible; the model does what it is good at.
 2. No handling of environment, safety, resource limits, privacy, or reply language. You set those in your own `CLAUDE.md`.
 3. One hook only, the git guard that enforces `git-versioning`. No other hooks, no `userConfig`, plugin `settings.json`, permission rules, or site-specific values.
-4. One setup skill, `claude-md-setup`.
+4. One setup skill, `lab-setup`, which proposes changes to your own files and writes only what you approve.
 5. You own your data decisions.
 
 ## Limits
 
 * Skills are guidance, not validated pipelines. No skill has been tested end to end on real data, and the eval suite in `evals/` has not been run.
-* Instructions are advice, not enforcement, except the version and commit rules, which the git guard hook enforces in Claude Code and Cowork (the web app's chat ignores hooks). Any other rule that must never be skipped belongs in a hook or permission rule in your own settings.
+* Instructions are advice, not enforcement, except the version and commit rules, which the git guard hook enforces in Claude Code and Cowork (the web app's chat ignores hooks). Any other rule that must never be skipped belongs in a hook or permission rule in your own settings; `lab-setup` can draft it.
 * Claude Code fits skill descriptions into a small share of the context window (1% when this was written) and drops descriptions that do not fit (names stay). Descriptions here are kept short to fit; if `/doctor` reports dropped descriptions, raise `skillListingBudgetFraction` (check the current setting name in the Claude Code settings reference).
 * Policy items taken from secondary sources (ICMJE and Springer Nature AI rules, data-protection and access-and-benefit-sharing law) must be checked against the official text.
 * Some sites block scripts (OMIM, UK Biobank, TAIR); use a browser.

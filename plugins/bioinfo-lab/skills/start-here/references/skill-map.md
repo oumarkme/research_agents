@@ -4,7 +4,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 
 | Area | Skills |
 |---|---|
-| Entry and rules | `start-here`, `lab-rules`, `lab-team`, `update`, `claude-md-setup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion`, `fact-lookup` |
+| Entry and rules | `start-here`, `lab-rules`, `lab-team`, `update`, `lab-setup`, `literature-review`, `long-analysis-job`, `independent-review`, `code-check`, `second-opinion`, `fact-lookup` |
 | Calling and QC | `run-qc-and-demultiplexing`, `short-read-germline-calling`, `exome-and-panel-analysis`, `sample-identity-and-contamination`, `sv-cnv-calling`, `somatic-calling`, `repeat-expansions`, `long-read-ont-pacbio`, `difficult-genes-and-mito`, `genome-browser-review` |
 | Assembly, annotation, references | `genome-assembly-and-curation`, `gene-annotation-te-repeats`, `pangenome-and-pav`, `reference-genome-selection`, `reference-genomes-and-liftover` |
 | Interpretation (human) | `variant-interpretation`, `annotation-and-databases`, `rare-disease-prioritization`, `pharmacogenomics-and-hla`, `clinical-pipeline-validation` |
@@ -40,7 +40,7 @@ Names only. Open the skill, not this file, for steps. Single-cell and nf-core ta
 | Anyone needing a literature review | "What is known about this gene?" | `literature-review`; `trusted-sources` |
 | Anyone asking about plugin version or updates | "Is there a newer version?" | `update` |
 | Anyone versioning or committing a software project | "Commit this fix and bump the version" | `git-versioning` |
-| Anyone setting up their CLAUDE.md | "Check my global and project CLAUDE.md" | `claude-md-setup` |
+| Anyone setting up Claude Code | "/bioinfo-lab:lab-setup" (CLAUDE.md and settings.json) | `lab-setup` |
 | Anyone with a long, multi-step analysis | "Resume the pipeline from last week" | `analysis-log` |
 | Anyone planning delegation or a multi-step workflow | "Plan a GWAS in steps" | `lab-team` |
 | Anyone with a heavy analysis that should run in its own context | "Run QC and alignment on these 40 samples" | `long-analysis-job` |

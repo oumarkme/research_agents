@@ -1,6 +1,6 @@
 # CLAUDE.md scopes
 
-Check these against the current Claude Code memory documentation if behavior differs.
+Checked against the Claude Code memory documentation on 2026-12-09; check it again if behavior differs.
 
 | Scope | File | Shared with | Put here |
 |---|---|---|---|
@@ -12,8 +12,8 @@ Check these against the current Claude Code memory documentation if behavior dif
 
 * All discovered files are concatenated, not overridden. Files closer to the working directory are read last.
 * The file is delivered as context in a user message. It guides the model; it does not enforce anything.
-* Aim for the line limit in the current memory documentation (under 200 lines per file when this was written). Longer files cost context and lower adherence.
-* `@path` imports (nesting limit: see the current memory documentation) organize content; the imported text still loads.
+* Target under 200 lines per file; longer files cost context and may lower adherence. Files over 4 MiB are skipped.
+* `@path` imports (up to four hops deep; relative paths resolve from the importing file) organize content; the imported text still loads.
 * `.claude/rules/*.md` (or `~/.claude/rules/`) with `paths` frontmatter load only when matching files are read.
 * `/memory` lists what loaded; `/init` suggests improvements to an existing file.
-* Anything that must always happen belongs in a hook or a permission rule in `settings.json`, not in CLAUDE.md.
+* Anything that must always happen belongs in a hook or a permission rule in `settings.json` (`settings.md`), not in CLAUDE.md.

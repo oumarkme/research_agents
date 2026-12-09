@@ -2,6 +2,11 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.14.0 (2026-12-09)
+
+* Renamed `claude-md-setup` to `lab-setup`; type `/bioinfo-lab:lab-setup` instead of the old command.
+* `lab-setup` now also audits and improves `settings.json` at user, project, and local scope: precedence and list merging, permission rules and modes, keys that have no effect at their scope, deprecated keys, secrets, broken hook commands, and git-ignored local files (`references/settings.md`, checked against the Claude Code docs on 2026-12-09). It backs up each file, writes only after approval, re-parses the JSON, and never weakens permissions, hooks, or the sandbox.
+
 ## 2.13.4 (2026-12-09)
 
 * Every skill description now ends with "Not for ... (skill)" naming the right neighbor skill, as the contributing rules require.

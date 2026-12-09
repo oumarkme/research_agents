@@ -21,7 +21,7 @@ By need (full table in `references/skill-map.md`):
 * Statistics: `study-design`, `omics-statistics-and-batch`, `association-studies`.
 * Conduct: `research-ethics`, `data-stewardship`, `open-science-reproducible-paper`.
 
-Other routes: `translator`, `plotting`, `literature-review`, `analysis-log` (long work), `lab-team` (delegation), `claude-md-setup` (your CLAUDE.md files).
+Other routes: `translator`, `plotting`, `literature-review`, `analysis-log` (long work), `lab-team` (delegation), `lab-setup` (your CLAUDE.md and settings.json files).
 
 Single-cell and nf-core: the optional separate bio-research plugin, if installed (`bio-research:single-cell-rna-qc`, `bio-research:scvi-tools`, `bio-research:nextflow-development`); otherwise use `sequencing-pipelines` and `current-methods-lookup`.
 

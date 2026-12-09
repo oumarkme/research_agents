@@ -9,4 +9,4 @@ The plugin runs one hook, a git guard that enforces the version and commit rules
 /plugin install bioinfo-lab@research_agents
 ```
 
-The plugin does not handle environment, safety, resource limits, privacy, or reply language; set those in your own `CLAUDE.md` (`/bioinfo-lab:claude-md-setup` helps). See the repository README for the design principles and development notes.
+The plugin does not handle environment, safety, resource limits, privacy, or reply language; set those in your own `CLAUDE.md` and `settings.json` (`/bioinfo-lab:lab-setup` audits both). See the repository README for the design principles and development notes.

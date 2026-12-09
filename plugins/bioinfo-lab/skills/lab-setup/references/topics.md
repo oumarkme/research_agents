@@ -1,4 +1,4 @@
-# Optional topics
+# Optional topics (CLAUDE.md)
 
 A menu to offer, never a template. Include a topic only if the user wants it and it is not already covered.
 
