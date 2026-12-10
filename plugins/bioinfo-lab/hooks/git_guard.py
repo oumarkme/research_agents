@@ -9,7 +9,8 @@ Reads the hook input (JSON) on stdin. For each `git commit` in the command:
     (`git add`, `git commit -a`).
   * Tracked README.md and CHANGELOG.md must name the new version.
   * The message must not carry Claude attribution.
-Every `git push` and `gh pr create` asks the user first.
+Every `git push`, `gh pr create`, and major bump asks the user first, unless
+the user's latest prompt in the session transcript already asks for it.
 
 Repositories without a version file are left alone. Exit status 2 blocks the
 command and shows the reason to Claude; a JSON reply asks the user.
@@ -29,6 +30,15 @@ ATTRIBUTION = re.compile(
     r"co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude",
     re.IGNORECASE)
 SEPARATORS = re.compile(r"&&|\|\||;|\||\n")
+ASCII_WORD = r"(?<![A-Za-z]){}(?![A-Za-z])"  # \b fails next to CJK text
+REQUESTS = {
+    "push": re.compile(ASCII_WORD.format("push(es|ed|ing)?") +
+                       "|推上|推送|推到", re.IGNORECASE),
+    "pr": re.compile(ASCII_WORD.format("PRs?") +
+                     "|pull request|合併請求", re.IGNORECASE),
+    "major": re.compile(ASCII_WORD.format("major") +
+                        r"|\d+\.0\.0\b|大版本|主版本", re.IGNORECASE),
+}
 PREFERRED = (".claude-plugin/plugin.json", "VERSION", "pyproject.toml",
              "package.json", "Cargo.toml", "DESCRIPTION")
 
@@ -147,7 +157,7 @@ def check_commit(args, repo, command, adds):
             problems.append(f"{doc} does not mention {check_bump.fmt(new)}")
     ask = None
     if kind == "major" and not problems:
-        ask = (f"Major version bump {check_bump.fmt(old)} -> "
+        ask = ("major", f"Major version bump {check_bump.fmt(old)} -> "
                f"{check_bump.fmt(new)}: allowed only when you asked for it.")
     return problems, ask
 
@@ -158,7 +168,8 @@ def decide(command, cwd):
     adds = False
     for tokens in segments(command):
         if tokens[:3] == ["gh", "pr", "create"]:
-            asks.append("Opening a pull request needs your go-ahead.")
+            asks.append(("pr", "Opening a pull request needs your "
+                         "go-ahead."))
             continue
         call = git_call(tokens, cwd)
         if call is None:
@@ -167,14 +178,43 @@ def decide(command, cwd):
         if sub == "add":
             adds = True
         elif sub == "push":
-            asks.append("Pushing needs your go-ahead (git-versioning: "
-                        "never push unless the user says so).")
+            asks.append(("push", "Pushing needs your go-ahead "
+                         "(git-versioning: never push unless the user says "
+                         "so)."))
         elif sub == "commit":
             problems, ask = check_commit(args, repo, command, adds)
             blocks += problems
             if ask:
                 asks.append(ask)
     return blocks, asks
+
+
+def last_prompt(transcript):
+    """Returns the text of the user's latest typed prompt, or ""."""
+    text = ""
+    try:
+        with open(transcript, encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                if (entry.get("type") != "user" or entry.get("isMeta") or
+                        entry.get("isSidechain")):
+                    continue
+                content = (entry.get("message") or {}).get("content")
+                if isinstance(content, list):
+                    if any(isinstance(c, dict) and
+                           c.get("type") == "tool_result" for c in content):
+                        continue
+                    content = " ".join(
+                        c.get("text", "") for c in content
+                        if isinstance(c, dict) and c.get("type") == "text")
+                if isinstance(content, str) and content.strip():
+                    text = content
+    except (OSError, TypeError):
+        return ""
+    return text
 
 
 def main():
@@ -189,6 +229,10 @@ def main():
         return 0
     cwd = data.get("cwd") or os.getcwd()
     blocks, asks = decide(command, cwd)
+    if asks:
+        prompt = last_prompt(data.get("transcript_path"))
+        asks = [reason for action, reason in asks
+                if not REQUESTS[action].search(prompt)]
     if blocks:
         print("bioinfo-lab git guard blocked this command:\n- " +
               "\n- ".join(blocks), file=sys.stderr)

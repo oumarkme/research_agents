@@ -39,6 +39,6 @@ Nothing that reaches GitHub names Claude, Anthropic, or AI assistance. The commi
 
 ## Enforced by the plugin hook
 
-The plugin's `git_guard` hook checks every `git commit` and `git push` Claude runs, even when this skill is not loaded. It blocks a commit whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message carries Claude attribution (a Co-Authored-By trailer or a "Generated with Claude" line). A major bump, `git push`, and `gh pr create` ask the user. Repositories without a version file are left alone. When it blocks, fix the cause; never work around it (for example with `--no-verify`, another shell, or editing history).
+The plugin's `git_guard` hook checks every `git commit` and `git push` Claude runs, even when this skill is not loaded. It blocks a commit whose version is not exactly one step above the last commit, is not staged, is missing from a tracked README or changelog, or whose message carries Claude attribution (a Co-Authored-By trailer or a "Generated with Claude" line). A major bump, `git push`, and `gh pr create` ask the user unless their latest prompt asked for that action (read from the transcript). Repositories without a version file are left alone. When it blocks, fix the cause; never work around it (for example with `--no-verify`, another shell, or editing history).
 
 Claude Code adds attribution to commits and pull requests by default; tell the user once how to turn it off: `references/attribution.md`.

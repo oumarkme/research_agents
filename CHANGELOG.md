@@ -2,6 +2,10 @@
 
 Versions follow `major.minor.patch`. For versions before 2.10.0, see the git history.
 
+## 2.15.0 (2026-12-10)
+
+* `git_guard` no longer asks again for `git push`, `gh pr create`, or a major bump when the user's latest prompt already asked for that action. It reads the prompt from the session transcript and matches English and Chinese wording (push, PR, pull request, major, 推上, 大版本). Each action needs its own request; a request to open a PR does not cover a push.
+
 ## 2.14.2 (2026-12-09)
 
 * New projects set up by `git-versioning` now get a GPL-3.0-or-later `LICENSE` instead of MIT, with the GNU notice in the README and the SPDX identifier in package metadata; the `project-readme` template header follows. Existing projects keep their license unless the user asks.

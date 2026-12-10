@@ -1,5 +1,5 @@
 {
-  "description": "git-versioning guard: blocks a git commit without a one-step version bump or with Claude attribution, and asks before git push or gh pr create.",
+  "description": "git-versioning guard: blocks a git commit without a one-step version bump or with Claude attribution, and asks before git push, gh pr create, or a major bump unless the user's latest prompt asked for it.",
   "hooks": {
     "PreToolUse": [
       {

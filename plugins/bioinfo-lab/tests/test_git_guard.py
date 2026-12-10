@@ -16,9 +16,18 @@ def git(repo, *args):
                    capture_output=True)
 
 
-def guard(command, cwd, tool="Bash"):
+def guard(command, cwd, tool="Bash", prompt=None):
     payload = {"tool_name": tool, "tool_input": {"command": command},
                "cwd": str(cwd)}
+    if prompt is not None:
+        transcript = Path(cwd).parent / "transcript.jsonl"
+        lines = [{"type": "user", "message": {"content": "earlier: push it"}},
+                 {"type": "user", "message": {"content": prompt}},
+                 {"type": "user", "message": {"content": [
+                     {"type": "tool_result", "content": "push"}]}}]
+        transcript.write_text("\n".join(json.dumps(x) for x in lines),
+                              encoding="utf-8")
+        payload["transcript_path"] = str(transcript)
     return subprocess.run(
         [sys.executable, "-I", "-B", str(HOOK)], input=json.dumps(payload),
         capture_output=True, text=True, encoding="utf-8")
@@ -149,3 +158,33 @@ def test_repo_without_version_file_left_alone(tmp_path):
 
 def test_not_a_repository(tmp_path):
     assert guard('git commit -m "x"', tmp_path).returncode == 0
+
+
+@pytest.mark.parametrize("cmd,prompt", [
+    ("git push", "commit 完幫我push"),
+    ("git push origin main", "Please push to GitHub"),
+    ("gh pr create --fill", "開一個 PR"),
+    ("gh pr create --fill", "open a pull request"),
+])
+def test_requested_push_and_pr_pass(repo, cmd, prompt):
+    r = guard(cmd, repo, prompt=prompt)
+    assert r.returncode == 0 and r.stdout == ""
+
+
+def test_unrequested_push_still_asks(repo):
+    r = guard("git push", repo, prompt="fix the typo and commit")
+    assert r.returncode == 0 and asked(r)
+
+
+def test_pr_request_does_not_cover_push(repo):
+    r = guard("git push && gh pr create --fill", repo, prompt="開 PR")
+    assert r.returncode == 0 and asked(r)
+    assert "Pushing" in json.loads(r.stdout)["hookSpecificOutput"][
+        "permissionDecisionReason"]
+
+
+def test_requested_major_passes(repo):
+    bump(repo, "2.0.0")
+    git(repo, "add", "-A")
+    r = guard('git commit -m "Break x"', repo, prompt="這次升 major 版本")
+    assert r.returncode == 0 and r.stdout == ""
